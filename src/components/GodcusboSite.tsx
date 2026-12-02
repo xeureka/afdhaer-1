@@ -5,7 +5,6 @@ import NetworkSlider from "@/components/NetworkSlider";
 import StatCounter from "@/components/StatCounter";
 import ImageSlider from "@/components/ImageSlider";
 import GalleryGrid from "@/components/GalleryGrid";
-import RevealProvider from "@/components/RevealProvider";
 import HeaderBehavior from "@/components/HeaderBehavior";
 import AnimatedHeadline from "@/components/AnimatedHeadline";
 import MobileMenu from "@/components/MobileMenu";
@@ -31,7 +30,7 @@ const productData = {
 } as const;
 
 function Header() {
-  return <header data-site-header className="site-header fixed top-0 left-0 right-0 z-50 bg-white/85 backdrop-blur-xl border-b border-neutral-200/60">
+  return <header data-site-header className="site-header fixed top-0 left-0 right-0 z-50 bg-white border-b border-neutral-200">
     <div className="max-w-7xl mx-auto px-5 py-3 flex items-center justify-between gap-5">
       <Link href="/" className="flex items-center gap-3 shrink-0"><Image src="/godcusbo/logo.png" width={48} height={48} alt="GODCUSBO logo" priority /><span className="font-extrabold tracking-tight text-neutral-900 hidden sm:block">GODCUSBO</span></Link>
       <nav className="hidden xl:flex items-center gap-1 bg-neutral-100/70 rounded-full p-1">{nav.map(([label, href]) => <Link key={href} href={href} className="px-3 py-2 text-xs font-bold text-neutral-700 hover:text-green-800 rounded-full hover:bg-white transition-colors">{label}</Link>)}</nav>
@@ -83,4 +82,4 @@ function Inner({ path }: { path: string }) {
   return <><Section eyebrow="GODCUSBO" title={page.title}><p className="text-xl text-neutral-600 leading-9 max-w-3xl mb-10">{page.intro}</p><Cards items={page.cards}/></Section>{routeMedia && <RouteMedia title={routeMedia.title} images={routeMedia.images} alt={routeMedia.alt}/>} {path === "/invest" && <Section title="Start an investor conversation" dark><InvestorForm/></Section>}{path === "/governance" && <Section title="A cooperative that answers to its members"><div className="rounded-3xl border border-neutral-200 p-8 grid md:grid-cols-3 gap-6"><div><Users className="text-green-800 mb-4"/><b>Assembly</b><p className="text-neutral-600 mt-2">Every 6 months</p></div><div><ShieldCheck className="text-green-800 mb-4"/><b>Elections</b><p className="text-neutral-600 mt-2">Every 3 years</p></div><div><Check className="text-green-800 mb-4"/><b>Reports</b><p className="text-neutral-600 mt-2">Published after each assembly</p></div></div></Section>}</>;
 }
 
-export default function GodcusboSite({ path = "/" }: { path?: string }) { return <><Header/><HeaderBehavior/><RevealProvider/>{path === "/" ? <Home/> : <Inner path={path}/>}<Footer/><StickyActionBar excluded={path === "/quote" || path === "/contact"}/></>; }
+export default function GodcusboSite({ path = "/" }: { path?: string }) { return <><Header/><HeaderBehavior/>{path === "/" ? <Home/> : <Inner path={path}/>}<Footer/><StickyActionBar excluded={path === "/quote" || path === "/contact"}/></>; }

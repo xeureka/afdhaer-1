@@ -1,0 +1,5 @@
+# Repository agent instructions
+
+Before creating, modifying, redesigning, or reviewing any frontend interface, read and follow [`.agents/skills/frontend-design-standards/SKILL.md`](.agents/skills/frontend-design-standards/SKILL.md).
+
+All frontend changes must comply with its anti-slop design rules, accessibility requirements, component conventions, and design-system standards. Do not introduce generic AI-generated visual patterns, unnecessary decoration, redundant interface copy, or inconsistent styling.
