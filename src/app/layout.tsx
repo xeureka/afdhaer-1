@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Noto_Sans_Ethiopic, Poppins } from "next/font/google";
 import "./globals.css";
+import LocaleDocument from "@/components/LocaleDocument";
 
 const poppins = Poppins({
   subsets: ["latin"],
@@ -36,6 +37,7 @@ export default function RootLayout({
       <body
         className={`${poppins.variable} ${notoSansEthiopic.variable} selection:text-white selection:bg-black`}
       >
+        <LocaleDocument />
         {children}
       </body>
     </html>
