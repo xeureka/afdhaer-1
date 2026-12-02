@@ -1,33 +1,45 @@
 {
-  "name": "afdher-walaalaha-salt-production-and-general-trading-cooperative",
+  "name": "afdher",
   "version": "0.1.0",
   "private": true,
+  "description": "GODCUSBO salt production and trading cooperative website",
+  "repository": "https://github.com/xeureka/Afdher.git",
+  "packageManager": "pnpm@11.23.0",
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "build:cf": "opennextjs-cloudflare build",
+    "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
+    "deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
+    "upload": "opennextjs-cloudflare build && opennextjs-cloudflare upload",
+    "cf-typegen": "wrangler types --env-interface CloudflareEnv ./cloudflare-env.d.ts",
     "start": "next start",
     "lint": "eslint"
   },
   "dependencies": {
+    "@opennextjs/cloudflare": "1.20.19",
     "clsx": "^2.1.1",
     "lucide-react": "^0.555.0",
-    "next": "^16.2.6",
-    "react": "19.2.6",
-    "react-dom": "19.2.6",
+    "next": "^16.5.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
     "tailwind-merge": "^3.6.0"
   },
   "devDependencies": {
     "@playwright/test": "^1.65.1",
-    "@tailwindcss/postcss": "^4.3.0",
+    "@tailwindcss/postcss": "^4.3.5",
     "@types/node": "^20.19.41",
-    "@types/react": "^19.2.14",
-    "@types/react-dom": "^19.2.3",
-    "@types/react-scroll": "^1.8.10",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
     "babel-plugin-react-compiler": "1.0.0",
     "eslint": "^9.39.4",
-    "eslint-config-next": "16.0.6",
+    "eslint-config-next": "16.5.0",
     "postcss": "^8.5.14",
-    "tailwindcss": "^4.3.0",
-    "typescript": "^5.9.3"
+    "tailwindcss": "^4.3.5",
+    "typescript": "^5.9.3",
+    "wrangler": "4.170.0"
   }
 }
