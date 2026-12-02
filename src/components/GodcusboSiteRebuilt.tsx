@@ -119,9 +119,9 @@ function BackgroundSlider({
         alt=""
         fill
         sizes="100vw"
-        className="object-cover opacity-25"
+        className="object-cover opacity-45"
       />
-      <div className="absolute inset-0 bg-green-950/85" />
+      <div className="absolute inset-0 bg-green-900/55" />
     </div>
   );
 }
