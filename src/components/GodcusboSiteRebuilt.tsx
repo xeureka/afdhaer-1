@@ -22,6 +22,8 @@ import HeaderBehavior from "@/components/HeaderBehavior";
 import MobileMenu from "@/components/MobileMenu";
 import StickyActionBar from "@/components/StickyActionBar";
 import ThemeToggle from "@/components/ThemeToggle";
+import { ImageReveal, Reveal } from "@/components/motion/Reveal";
+import PageTransition from "@/components/motion/PageTransition";
 import {
   rootAboutImages as godcusboAboutImages,
   rootCommunityImages,
@@ -367,11 +369,13 @@ function Hero({ locale }: { locale: "en" | "am" }) {
           </div>
         </div>
         <div className="min-w-0">
-          <ImageSlider
-            images={godcusboHomeImages}
-            alt="GODCUSBO salt production and people"
-            compact
-          />
+          <ImageReveal>
+            <ImageSlider
+              images={godcusboHomeImages}
+              alt="GODCUSBO salt production and people"
+              compact
+            />
+          </ImageReveal>
         </div>
       </div>
     </section>
@@ -391,7 +395,8 @@ function Section({
   backgroundImages?: StaticImageData[];
 }) {
   return (
-    <section
+    <Reveal>
+      <section
       data-editorial-section
       className={`${dark ? "relative overflow-hidden bg-green-950 text-white" : "bg-white text-neutral-950 dark:bg-neutral-950 dark:text-white"} border-b border-neutral-200 px-6 py-20 dark:border-neutral-800 md:py-28`}
     >
@@ -413,7 +418,8 @@ function Section({
         </div>
         {children}
       </div>
-    </section>
+      </section>
+    </Reveal>
   );
 }
 function Products({ prefix = "" }: { prefix?: string }) {
@@ -545,11 +551,13 @@ function Home({ locale }: { locale: "en" | "am" }) {
         title="A clear production story"
       >
         <div className="grid items-center gap-12 lg:grid-cols-[1.1fr_0.9fr]">
-          <ImageSlider
-            images={rootProductionImages}
-            alt="GODCUSBO production and work"
-            compact
-          />
+          <ImageReveal>
+            <ImageSlider
+              images={rootProductionImages}
+              alt="GODCUSBO production and work"
+              compact
+            />
+          </ImageReveal>
           <ol className="divide-y divide-neutral-200 border-y border-neutral-200 dark:divide-neutral-800 dark:border-neutral-800">
             {[
               [
@@ -632,11 +640,13 @@ function Home({ locale }: { locale: "en" | "am" }) {
         title="Growing with the communities around us"
       >
         <div className="grid items-start gap-10 lg:grid-cols-2">
-          <ImageSlider
-            images={rootCommunityImages}
-            alt="GODCUSBO community and people"
-            compact
-          />
+          <ImageReveal>
+            <ImageSlider
+              images={rootCommunityImages}
+              alt="GODCUSBO community and people"
+              compact
+            />
+          </ImageReveal>
           <div>
             <p className="text-xl leading-9 text-neutral-700 dark:text-neutral-300">
               GODCUSBO has supported a bridge, additional classrooms, clean
@@ -1146,13 +1156,11 @@ export default function GodcusboSiteRebuilt({
     <>
       <Header locale={locale} />
       <HeaderBehavior />
-      <main>
-        {path === "/" ? (
-          <Home locale={locale} />
-        ) : (
-          <Inner path={path} locale={locale} />
-        )}
-      </main>
+      <PageTransition key={`${locale}:${path}`}>
+        <main>
+          {path === "/" ? <Home locale={locale} /> : <Inner path={path} locale={locale} />}
+        </main>
+      </PageTransition>
       <Footer locale={locale} />
       <ReturnToTop />
       <StickyActionBar excluded={path === "/quote" || path === "/contact"} />

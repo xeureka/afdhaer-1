@@ -28,6 +28,9 @@ Apply these standards to every frontend change in this repository. Preserve busi
 - Animate only meaningful state changes: focus, loading, opening/closing, selection, or a real data update.
 - Do not add decorative entrance reveals, hover lifts/scales, floating elements, pulsing indicators, autoplay background motion, animated gradients, or layout-shifting transitions.
 - Keep transitions short and restrained. Animate transform/opacity only when motion is justified. Respect `prefers-reduced-motion` and expose pause controls for autoplay.
+- Reuse the repository motion primitives under `src/components/motion/` for route entrance, viewport reveals, and photography. Use the shared CSS tokens in `globals.css`; do not create one-off durations or easings.
+- Scroll reveals run once, use one shared `IntersectionObserver`, and keep content visible when JavaScript is unavailable. Reduced motion shows content immediately and disables transforms, autoplay, and smooth scrolling.
+- Prefer opacity and transform. Do not animate layout properties, use scroll hijacking, add decorative parallax, or introduce a new animation library when the shared primitives are sufficient.
 
 ## Layout and responsive behavior
 

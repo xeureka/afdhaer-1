@@ -1,6 +1,6 @@
 # GODCUSBO motion specification
 
-This is the single source of truth for active motion values. Phase 2 maps tokens to the current values without changing normal-motion rendering.
+This is the single source of truth for active motion values and reusable motion behavior.
 
 ## Brand and layout tokens
 
@@ -26,17 +26,21 @@ Radius, border, z-index, and spacing tokens are defined in `src/app/globals.css:
 | `--ease-in-out` | `cubic-bezier(0.65, 0, 0.35, 1)` | Crossfades and route movement |
 | `--dur-press` | `120ms` | Press feedback |
 | `--dur-hover` | `200ms` | Hover feedback |
-| `--dur-reveal` | `400ms` | Reveal |
-| `--dur-section` | `640ms` | Section motion |
-| `--dur-hero` | `900ms` | Hero motion |
+| `--dur-reveal` | `280ms` | Small reveal states |
+| `--dur-section` | `420ms` | Section motion |
+| `--dur-hero` | `520ms` | Hero motion |
 | `--stagger` | `60ms` | Stagger, capped at 8 items |
 | `--reveal-distance` | `16px` | Reveal rise |
 | `--lift-card` | `-4px` | Card hover |
 | `--lift-button` | `-2px` | Button hover |
 | `--press-scale` | `0.98` | Press state |
 
-Current existing effects remain at their original values in this foundation phase: network marquee 32s, story marquee 70s, slider interval 4200ms, gallery transition 700ms, count-up 1500ms, and view transition 260ms.
+The active route system uses `PageTransition`, and viewport content uses `Reveal` from `src/components/motion/Reveal.tsx`. The shared observer reveals each element once at a 16% threshold with an 8% bottom root margin. `ImageReveal` uses the same observer and a 1.04-to-1 image scale for selected editorial photography. `AnimatedHeadline` uses the hero duration and 60ms word stagger.
 
 ## Reduced motion
 
 `src/app/globals.css` now disables animation/transition timing, scroll behavior, view transitions, marquees, and network pop motion under `prefers-reduced-motion: reduce`. `src/hooks/use-prefers-reduced-motion.ts` gives JS-driven sliders and counters a runtime signal. Reduced-motion sliders stop autoplay; counters show their final value immediately; CES 70:2017 remains static.
+
+## Prohibited motion
+
+No scroll hijacking, decorative parallax, animated gradients, shadows, floating cards, pulsing badges, continuous marquees, layout-property animation, or loading screens. New motion must use opacity/transform, preserve content without JavaScript, and pass lint, typecheck, build, responsive, and reduced-motion checks.
