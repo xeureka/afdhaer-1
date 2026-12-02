@@ -9,6 +9,7 @@ import HeaderBehavior from "@/components/HeaderBehavior";
 import AnimatedHeadline from "@/components/AnimatedHeadline";
 import MobileMenu from "@/components/MobileMenu";
 import StickyActionBar from "@/components/StickyActionBar";
+import ThemeToggle from "@/components/ThemeToggle";
 import { godcusboAboutImages, godcusboHomeImages, godcusboImages, godcusboProductImages, godcusboTeamImages, godcusboWorksImages } from "@/lib/godcusbo-images";
 
 const phone = "+251 91 533 2081";
@@ -34,7 +35,7 @@ function Header() {
     <div className="max-w-7xl mx-auto px-5 py-3 flex items-center justify-between gap-5">
       <Link href="/" className="flex items-center gap-3 shrink-0"><Image src="/godcusbo/logo.png" width={48} height={48} alt="GODCUSBO logo" priority /><span className="font-extrabold tracking-tight text-neutral-900 hidden sm:block">GODCUSBO</span></Link>
       <nav className="hidden xl:flex items-center gap-1 bg-neutral-100/70 rounded-full p-1">{nav.map(([label, href]) => <Link key={href} href={href} className="px-3 py-2 text-xs font-bold text-neutral-700 hover:text-green-800 rounded-full hover:bg-white transition-colors">{label}</Link>)}</nav>
-      <div className="flex items-center gap-2"><a href={`tel:${phone.replaceAll(" ", "")}`} className="button-polish hidden md:inline-flex p-2.5 rounded-full border border-neutral-200 text-green-800 hover:bg-green-50" aria-label={`Call ${phone}`}><Phone size={18}/></a><a href={whatsapp} className="button-polish p-2.5 rounded-full border border-green-200 text-green-800 hover:bg-green-50" aria-label="WhatsApp"><MessageCircle size={18}/></a><Link href="/quote" className="button-polish hidden sm:inline-flex bg-green-800 text-white px-5 py-2.5 rounded-full text-sm font-bold hover:bg-green-900">Request a Quote</Link><MobileMenu items={nav}/></div>
+      <div className="flex items-center gap-2"><a href={`tel:${phone.replaceAll(" ", "")}`} className="button-polish hidden md:inline-flex rounded-md border border-neutral-200 p-2.5 text-green-800" aria-label={`Call ${phone}`}><Phone size={18}/></a><a href={whatsapp} className="button-polish rounded-md border border-green-200 p-2.5 text-green-800" aria-label="WhatsApp"><MessageCircle size={18}/></a><ThemeToggle/><Link href="/quote" className="button-polish hidden sm:inline-flex bg-green-800 text-white px-5 py-2.5 rounded-md text-sm font-bold hover:bg-green-900">Request a Quote</Link><MobileMenu items={nav}/></div>
     </div>
   </header>;
 }

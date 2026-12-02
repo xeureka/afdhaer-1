@@ -1,0 +1,5 @@
+{
+  "nav": {"about": "About", "products": "Products", "production": "Production", "markets": "Markets and Export", "invest": "Invest", "gallery": "Gallery", "contact": "Contact"},
+  "actions": {"quote": "Request a quote", "contact": "Contact the team", "call": "Call us", "whatsapp": "Chat on WhatsApp"},
+  "language": "English"
+}

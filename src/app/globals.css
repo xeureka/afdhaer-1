@@ -223,6 +223,25 @@ a > span {
   overflow-wrap: anywhere;
 }
 
+html.dark body {
+  background: #101614;
+  color: #f4f7f3;
+}
+
+html.dark .bg-white { background-color: #18221d; }
+html.dark .bg-\[\#f8fafc\] { background-color: #101614; }
+html.dark .bg-green-50 { background-color: #172b20; }
+html.dark .bg-green-100 { background-color: #1d3a27; }
+html.dark .text-neutral-900,
+html.dark .text-neutral-800,
+html.dark .text-neutral-700 { color: #f4f7f3; }
+html.dark .text-neutral-600,
+html.dark .text-neutral-500,
+html.dark .text-neutral-400 { color: #c1cbc3; }
+html.dark .border-neutral-200,
+html.dark .border-neutral-100 { border-color: #33463a; }
+html.dark .theme-toggle { border-color: #42614d; color: #dcefd2; }
+
 @media (max-width: 480px) {
   section.pt-36.pb-20 h1 {
     font-size: 2.25rem;
