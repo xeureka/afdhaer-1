@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import GodcusboSite from "@/components/GodcusboSite";
 
 const routes = ["/", "/about", "/products", "/products/edible-salt", "/products/industrial-salt", "/products/livestock-salt", "/production", "/centers", "/markets", "/export", "/invest", "/partnerships", "/leadership", "/governance", "/community", "/gallery", "/quote", "/contact"];
@@ -22,5 +23,11 @@ export default async function RoutePage({ params }: { params: Promise<{ slug: st
   const { slug } = await params;
   const isAmharic = slug[0] === "am";
   const route = isAmharic ? slug.slice(1) : slug;
+  const current = route.length ? `/${route.join("/")}` : "/";
+
+  if (!routes.includes(current)) {
+    notFound();
+  }
+
   return <GodcusboSite path={route.length ? `/${route.join("/")}` : "/"} locale={isAmharic ? "am" : "en"} />;
 }

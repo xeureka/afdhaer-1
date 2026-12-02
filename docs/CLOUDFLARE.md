@@ -11,7 +11,7 @@ or deployment is performed by this repository preparation.
 - Package and Worker name: `afdher`.
 - Node: `v24.18.0` locally; `.nvmrc` is `24` and `package.json` requires Node `>=22`.
 - pnpm: `11.23.0`.
-- Next.js: `16.5.0`.
+- Next.js: `16.4.5`.
 - React and React DOM: `19.3.1`.
 - OpenNext Cloudflare: `1.20.19`.
 - Wrangler: `4.170.0`.
@@ -29,7 +29,11 @@ Cloudflare's current Next.js page recommends vinext for new or migrated projects
 The official OpenNext documentation still documents `@opennextjs/cloudflare` for
 existing Next.js applications, including this project's Next 16 range. The project
 follows the explicit OpenNext requirement for this task. OpenNext's current peer
-range for version `1.20.19` is `next >=15.5.29 <16 || >=16.4.5`.
+range for version `1.20.19` is `next >=15.5.29 <16 || >=16.4.5`. Next 16.5.0
+passed the standard build but failed the local Workers preview with a dynamic
+`functions-config-manifest.json` require rejected by workerd. Next 16.4.5 is the
+newest version tested here that passes both the OpenNext build and Workers preview,
+so it is pinned exactly rather than using a caret range.
 
 References checked on 2026-12-02:
 
