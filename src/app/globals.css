@@ -179,6 +179,20 @@
   outline-offset: 2px;
 }
 
+@keyframes network-slider-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(calc(-50% - 0.75rem)); }
+}
+
+.network-slider-track {
+  animation: network-slider-scroll 32s linear infinite;
+}
+
+.network-slider:hover .network-slider-track,
+.network-slider:focus-within .network-slider-track {
+  animation-play-state: paused;
+}
+
 .headline-word-wrap {
   display: inline-block;
   overflow: hidden;
@@ -342,6 +356,6 @@ html.dark .theme-toggle { border-color: #42614d; color: #dcefd2; }
     scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;
   }
-  .network-slider-track { transform: none; flex-wrap: wrap; width: auto; }
+  .network-slider-track { animation: none; transform: none; }
 }
 

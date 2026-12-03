@@ -35,6 +35,7 @@ import {
   rootProductionImages as godcusboWorksImages,
 } from "@/lib/root-media";
 import { useEffect, useState } from "react";
+import { translate, type Locale } from "@/lib/i18n";
 
 const phone = "+251 91 533 2081";
 const secondPhone = "+251 93 500 0008";
@@ -62,20 +63,8 @@ const branches = [
   "Bale Robe",
   "Gindhir",
 ];
-const amharic: Record<string, string> = {
-  About: "ስለ እኛ",
-  Products: "ምርቶቻችን",
-  Production: "አመራረት",
-  Markets: "ገበያ",
-  Invest: "ኢንቨስት",
-  Gallery: "ፎቶዎች",
-  Contact: "ያግኙን",
-  "Request a quote": "ዋጋ ይጠይቁን",
-  "Explore products": "ምርቶቻችንን ይመልከቱ",
-  "Call us": "ይደውሉልን",
-};
-function tr(value: string, locale: "en" | "am") {
-  return locale === "am" ? (amharic[value] ?? value) : value;
+function tr(value: string, locale: Locale) {
+  return translate(locale, value);
 }
 function ContactLinks() {
   return (
@@ -177,9 +166,12 @@ function SocialLinks() {
   );
 }
 
-function Header({ locale }: { locale: "en" | "am" }) {
+function Header({ locale, currentPath }: { locale: Locale; currentPath: string }) {
   const path = locale === "am" ? "/am" : "";
   const items = nav.map(([label, href]) => [tr(label, locale), href] as const);
+  const alternatePath = locale === "am"
+    ? currentPath === "/" ? "/" : currentPath
+    : `/am${currentPath === "/" ? "" : currentPath}`;
   return (
     <header
       data-site-header
@@ -226,6 +218,25 @@ function Header({ locale }: { locale: "en" | "am" }) {
           >
             <MessageCircle size={18} />
           </a>
+          <div
+            className="inline-flex items-center rounded-md border border-neutral-200 p-0.5 text-xs font-bold dark:border-neutral-700"
+            aria-label={tr("Language", locale)}
+          >
+            <Link
+              href={locale === "en" ? currentPath : alternatePath}
+              aria-current={locale === "en" ? "true" : undefined}
+              className={`rounded px-2 py-1 transition-colors ${locale === "en" ? "bg-green-800 text-white" : "text-neutral-600 hover:text-green-800 dark:text-neutral-300 dark:hover:text-green-300"}`}
+            >
+              EN
+            </Link>
+            <Link
+              href={locale === "am" ? currentPath : alternatePath}
+              aria-current={locale === "am" ? "true" : undefined}
+              className={`rounded px-2 py-1 transition-colors ${locale === "am" ? "bg-green-800 text-white" : "text-neutral-600 hover:text-green-800 dark:text-neutral-300 dark:hover:text-green-300"}`}
+            >
+              አማ
+            </Link>
+          </div>
           <ThemeToggle />
           <Link
             href={`${path}/quote`}
@@ -233,7 +244,7 @@ function Header({ locale }: { locale: "en" | "am" }) {
           >
             {tr("Request a quote", locale)}
           </Link>
-          <MobileMenu items={items} />
+          <MobileMenu items={items} locale={locale} />
         </div>
       </div>
     </header>
@@ -253,12 +264,11 @@ function Footer({ locale }: { locale: "en" | "am" }) {
             alt="GODCUSBO logo"
           />
           <p className="mt-5 max-w-sm text-sm leading-7 text-neutral-400">
-            GODCUSBO is a member-owned salt production and trading cooperative
-            from Godusbo, Somali Region, Ethiopia.
+            {tr("GODCUSBO is a member-owned salt production and trading cooperative from Godusbo, Somali Region, Ethiopia.", locale)}
           </p>
         </div>
         <div>
-          <h2 className="mb-4 text-sm font-bold text-green-300">Explore</h2>
+          <h2 className="mb-4 text-sm font-bold text-green-300">{tr("Explore", locale)}</h2>
           <div className="grid gap-3 text-sm text-neutral-400">
             {nav.slice(0, 5).map(([label, href]) => (
               <Link
@@ -272,20 +282,20 @@ function Footer({ locale }: { locale: "en" | "am" }) {
           </div>
         </div>
         <div>
-          <h2 className="mb-4 text-sm font-bold text-green-300">Products</h2>
+          <h2 className="mb-4 text-sm font-bold text-green-300">{tr("Products", locale)}</h2>
           <div className="grid gap-3 text-sm text-neutral-400">
             <Link href={`${path}/products/edible-salt`}>
-              Iodized edible salt
+              {tr("Iodized edible salt", locale)}
             </Link>
             <Link href={`${path}/products/industrial-salt`}>
-              Industrial salt
+              {tr("Industrial salt", locale)}
             </Link>
-            <Link href={`${path}/products/livestock-salt`}>Livestock salt</Link>
-            <Link href={`${path}/export`}>Export and distribution</Link>
+            <Link href={`${path}/products/livestock-salt`}>{tr("Livestock salt", locale)}</Link>
+            <Link href={`${path}/export`}>{tr("Export and distribution", locale)}</Link>
           </div>
         </div>
         <div>
-          <h2 className="mb-4 text-sm font-bold text-green-300">Contact</h2>
+          <h2 className="mb-4 text-sm font-bold text-green-300">{tr("Contact", locale)}</h2>
           <ContactLinks />
           <p className="mt-5 text-sm leading-7 text-neutral-400">
             {secondPhone}
@@ -328,7 +338,7 @@ function Hero({ locale }: { locale: "en" | "am" }) {
         <div>
           <p className="mb-5 flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-green-700 dark:text-green-300">
             <MapPin size={14} />
-            Godusbo · Somali Region · Ethiopia
+            {tr("Godusbo · Somali Region · Ethiopia", locale)}
           </p>
           <h1 className="max-w-2xl text-5xl font-extrabold leading-[0.98] tracking-[-0.04em] text-neutral-950 dark:text-white md:text-7xl">
             {locale === "am" ? (
@@ -347,7 +357,7 @@ function Hero({ locale }: { locale: "en" | "am" }) {
           <p className="mt-7 max-w-xl text-lg leading-8 text-neutral-600 dark:text-neutral-300">
             {locale === "am"
               ? "GODCUSBO ከጎዱስቦ የሚመጣ ጨው አምራችና ንግድ የህ/ስ/ማህበር ነው።"
-              : "GODCUSBO produces iodized edible salt, industrial salt and livestock salt from the natural reserve at Godusbo, Ethiopia."}
+              : tr("GODCUSBO produces iodized edible salt, industrial salt and livestock salt from the natural reserve at Godusbo, Ethiopia.", locale)}
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link
@@ -387,12 +397,14 @@ function Section({
   children,
   dark = false,
   backgroundImages,
+  locale = "en",
 }: {
   eyebrow?: string;
   title: string;
   children: React.ReactNode;
   dark?: boolean;
   backgroundImages?: StaticImageData[];
+  locale?: Locale;
 }) {
   return (
     <Reveal>
@@ -409,11 +421,11 @@ function Section({
             <p
               className={`${dark ? "text-green-300" : "text-green-700 dark:text-green-300"} mb-4 text-xs font-bold uppercase tracking-[0.2em]`}
             >
-              {eyebrow}
+              {tr(eyebrow, locale)}
             </p>
           )}
           <h2 className="text-4xl font-extrabold leading-tight tracking-[-0.03em] md:text-6xl">
-            {title}
+            {tr(title, locale)}
           </h2>
         </div>
         {children}
@@ -422,7 +434,7 @@ function Section({
     </Reveal>
   );
 }
-function Products({ prefix = "" }: { prefix?: string }) {
+function Products({ prefix = "", locale = "en" }: { prefix?: string; locale?: Locale }) {
   const products: [string, string, string, StaticImageData][] = [
     [
       "Iodized edible salt",
@@ -459,29 +471,29 @@ function Products({ prefix = "" }: { prefix?: string }) {
               className="object-cover"
             />
           </div>
-          <h3 className="text-2xl font-bold">{name}</h3>
+          <h3 className="text-2xl font-bold">{tr(name, locale)}</h3>
           <p className="mt-3 leading-7 text-neutral-600 dark:text-neutral-300">
-            {description}
+            {tr(description, locale)}
           </p>
           <Link
             href={`${prefix}${href}`}
             className="mt-6 inline-flex items-center gap-2 font-bold text-green-800 dark:text-green-300"
           >
-            View product <ArrowUpRight size={17} />
+            {tr("View product", locale)} <ArrowUpRight size={17} />
           </Link>
         </article>
       ))}
     </div>
   );
 }
-function InquiryActions() {
+function InquiryActions({ locale = "en" }: { locale?: Locale }) {
   return (
     <div className="flex flex-wrap gap-3">
       <a
         href={`mailto:${email}?subject=GODCUSBO%20business%20inquiry`}
         className="button-polish rounded-md bg-green-800 px-5 py-3 font-bold text-white hover:bg-green-900"
       >
-        Open email
+        {tr("Open email", locale)}
       </a>
       <a
         href={`${whatsapp}?text=Hello%20GODCUSBO%2C%20I%20would%20like%20to%20discuss%20a%20business%20inquiry.`}
@@ -489,7 +501,7 @@ function InquiryActions() {
         rel="noreferrer"
         className="whatsapp-action button-polish inline-flex items-center gap-2 rounded-md border border-green-800 px-5 py-3 font-bold text-green-900 dark:text-green-300"
       >
-        <MessageCircle size={17} /> Continue on WhatsApp
+        <MessageCircle size={17} /> {tr("Continue on WhatsApp", locale)}
       </a>
     </div>
   );
@@ -500,53 +512,53 @@ function Home({ locale }: { locale: "en" | "am" }) {
   return (
     <>
       <Hero locale={locale} />
-      <NetworkSlider />
+      <NetworkSlider locale={locale} />
       <Section
+        locale={locale}
         eyebrow="The cooperative"
         title="Salt production rooted in Godusbo"
       >
         <div className="grid items-start gap-12 lg:grid-cols-[1fr_0.8fr]">
           <div>
             <p className="max-w-2xl text-xl leading-9 text-neutral-700 dark:text-neutral-300">
-              GODCUSBO is the trading name of Afdher Walaalaha Salt Production
-              and General Trading Limited Liability Cooperative. Established in
-              2005 E.C., we turn a natural salt reserve into purified, packed
-              and iodized salt for homes, industry and livestock.
+              {tr("GODCUSBO is the trading name of Afdher Walaalaha Salt Production and General Trading Limited Liability Cooperative. Established in 2005 E.C., we turn a natural salt reserve into purified, packed and iodized salt for homes, industry and livestock.", locale)}
             </p>
             <Link
               href={`${prefix}/about`}
               className="mt-8 inline-flex items-center gap-2 font-bold text-green-800 dark:text-green-300"
             >
-              Read about the cooperative <ArrowUpRight size={17} />
+              {tr("Read about the cooperative", locale)} <ArrowUpRight size={17} />
             </Link>
           </div>
           <dl className="grid grid-cols-2 gap-x-8 gap-y-7 border-l border-green-800 pl-6 dark:border-green-400">
             <div>
-              <dt className="text-sm text-neutral-500">Established</dt>
+              <dt className="text-sm text-neutral-500">{tr("Established", locale)}</dt>
               <dd className="mt-1 text-xl font-bold">2005 E.C.</dd>
             </div>
             <div>
-              <dt className="text-sm text-neutral-500">Members</dt>
+              <dt className="text-sm text-neutral-500">{tr("Members", locale)}</dt>
               <dd className="mt-1 text-xl font-bold">4,295</dd>
             </div>
             <div>
-              <dt className="text-sm text-neutral-500">Branch offices</dt>
+              <dt className="text-sm text-neutral-500">{tr("Branch offices", locale)}</dt>
               <dd className="mt-1 text-xl font-bold">9</dd>
             </div>
             <div>
-              <dt className="text-sm text-neutral-500">Head office</dt>
+              <dt className="text-sm text-neutral-500">{tr("Head office", locale)}</dt>
               <dd className="mt-1 text-xl font-bold">Godusbo</dd>
             </div>
           </dl>
         </div>
       </Section>
       <Section
+        locale={locale}
         eyebrow="Our products"
         title="Salt for households, industry and livestock"
       >
-        <Products prefix={prefix} />
+          <Products prefix={prefix} locale={locale} />
       </Section>
       <Section
+        locale={locale}
         eyebrow="From reserve to customer"
         title="A clear production story"
       >
@@ -578,9 +590,9 @@ function Home({ locale }: { locale: "en" | "am" }) {
                   {number}
                 </span>
                 <div>
-                  <h3 className="text-xl font-bold">{title}</h3>
+                <h3 className="text-xl font-bold">{tr(title, locale)}</h3>
                   <p className="mt-2 text-neutral-600 dark:text-neutral-300">
-                    {copy}
+                    {tr(copy, locale)}
                   </p>
                 </div>
               </li>
@@ -590,29 +602,28 @@ function Home({ locale }: { locale: "en" | "am" }) {
       </Section>
       <section className="border-b border-neutral-200 bg-green-100 px-6 py-14 dark:border-neutral-800 dark:bg-green-950">
         <div className="mx-auto grid max-w-7xl grid-cols-2 gap-8 md:grid-cols-5">
-          <StatCounter value={4295} label="Members" />
-          <StatCounter value={315} label="Permanent staff" />
-          <StatCounter value={750} label="Seasonal workers" />
-          <StatCounter value={15000} label="Families benefiting" />
+          <StatCounter value={4295} label={tr("Members", locale)} />
+          <StatCounter value={315} label={tr("Permanent staff", locale)} />
+          <StatCounter value={750} label={tr("Seasonal workers", locale)} />
+          <StatCounter value={15000} label={tr("Families benefiting", locale)} />
           <div className="border-l border-green-800 pl-5 dark:border-green-400">
             <div className="text-2xl font-extrabold text-green-950 dark:text-white">
               CES 70:2017
             </div>
             <p className="mt-2 text-sm text-green-900 dark:text-green-200">
-              Standard printed on packs
+              {tr("Standard printed on packs", locale)}
             </p>
           </div>
         </div>
       </section>
       <Section
+        locale={locale}
         eyebrow="Markets"
         title="A domestic network with wider ambitions"
       >
         <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr]">
           <p className="max-w-xl text-xl leading-9 text-neutral-700 dark:text-neutral-300">
-            We serve customers through our head office and branch network across
-            Ethiopia. Expansion across Africa and international markets is a
-            long-term goal as capacity, partnerships and logistics grow.
+            {tr("We serve customers through our head office and branch network across Ethiopia. Expansion across Africa and international markets is a long-term goal as capacity, partnerships and logistics grow.", locale)}
           </p>
           <div className="grid grid-cols-2 gap-x-8 gap-y-4 border-t border-neutral-200 pt-5 text-lg font-semibold dark:border-neutral-800">
             {branches.map((branch) => (
@@ -622,20 +633,20 @@ function Home({ locale }: { locale: "en" | "am" }) {
         </div>
       </Section>
       <Section
+        locale={locale}
         dark
         eyebrow="Business inquiries"
         title="Tell us what your business needs"
       >
         <div className="grid gap-10 lg:grid-cols-[1fr_auto] lg:items-end">
           <p className="max-w-2xl text-xl leading-9 text-green-50">
-            Buy salt, discuss distribution, explore investment or talk with us
-            about a partnership. Our team can continue the conversation by email
-            or WhatsApp.
+            {tr("Buy salt, discuss distribution, explore investment or talk with us about a partnership. Our team can continue the conversation by email or WhatsApp.", locale)}
           </p>
-          <InquiryActions />
+          <InquiryActions locale={locale} />
         </div>
       </Section>
       <Section
+        locale={locale}
         eyebrow="Community"
         title="Growing with the communities around us"
       >
@@ -643,34 +654,33 @@ function Home({ locale }: { locale: "en" | "am" }) {
           <ImageReveal>
             <ImageSlider
               images={rootCommunityImages}
-              alt="GODCUSBO community and people"
+              alt={tr("GODCUSBO community and people", locale)}
               compact
             />
           </ImageReveal>
           <div>
             <p className="text-xl leading-9 text-neutral-700 dark:text-neutral-300">
-              GODCUSBO has supported a bridge, additional classrooms, clean
-              drinking water, dry-season water access and families in need.
+              {tr("GODCUSBO has supported a bridge, additional classrooms, clean drinking water, dry-season water access and families in need.", locale)}
             </p>
             <Link
               href={`${prefix}/community`}
               className="mt-8 inline-flex items-center gap-2 font-bold text-green-800 dark:text-green-300"
             >
-              Community impact <ArrowUpRight size={17} />
+              {tr("Community impact", locale)} <ArrowUpRight size={17} />
             </Link>
           </div>
         </div>
       </Section>
-      <Section title="GODCUSBO in pictures">
+      <Section locale={locale} title="GODCUSBO in pictures">
         <div className="flex items-end justify-between gap-5">
           <p className="max-w-xl text-lg text-neutral-600 dark:text-neutral-300">
-            Our reserve, people, products and work.
+            {tr("Our reserve, people, products and work.", locale)}
           </p>
           <Link
             href={`${prefix}/gallery`}
             className="font-bold text-green-800 dark:text-green-300"
           >
-            View gallery <ArrowUpRight className="inline" size={17} />
+            {tr("View gallery", locale)} <ArrowUpRight className="inline" size={17} />
           </Link>
         </div>
         <div className="mt-10">
@@ -865,7 +875,7 @@ const pageData: Record<
   },
 };
 
-function ContactForm({ quote = false }: { quote?: boolean }) {
+function ContactForm({ quote = false, locale = "en" }: { quote?: boolean; locale?: Locale }) {
   const field =
     "mt-2 w-full rounded-md border border-neutral-300 bg-white px-4 py-3 outline-none focus:border-green-800 focus:ring-2 focus:ring-green-800/20 dark:border-neutral-700 dark:bg-neutral-900";
   return (
@@ -875,45 +885,45 @@ function ContactForm({ quote = false }: { quote?: boolean }) {
     >
       <div className="grid gap-5 md:grid-cols-2">
         <label>
-          {quote ? "Product" : "I am interested in"}
+          {tr(quote ? "Product" : "I am interested in", locale)}
           <select className={field}>
-            <option>{quote ? "Edible salt" : "Buying salt"}</option>
-            <option>Industrial salt</option>
-            <option>Livestock salt</option>
-            <option>Distribution or import</option>
-            <option>Investment</option>
-            <option>Partnership</option>
+            <option>{tr(quote ? "Edible salt" : "Buying salt", locale)}</option>
+            <option>{tr("Industrial salt", locale)}</option>
+            <option>{tr("Livestock salt", locale)}</option>
+            <option>{tr("Distribution or import", locale)}</option>
+            <option>{tr("Investment", locale)}</option>
+            <option>{tr("Partnership", locale)}</option>
           </select>
         </label>
         <label>
-          Full name
+          {tr("Full name", locale)}
           <input className={field} required />
         </label>
         <label>
-          Company or organization
+          {tr("Company or organization", locale)}
           <input className={field} />
         </label>
         <label>
-          Country
+          {tr("Country", locale)}
           <input className={field} required />
         </label>
         <label>
-          Email
+          {tr("Email", locale)}
           <input className={field} type="email" required />
         </label>
         <label>
-          Phone or WhatsApp
+          {tr("Phone or WhatsApp", locale)}
           <input className={field} />
         </label>
       </div>
       <label className="mt-5 block">
         {quote
-          ? "Quantity, packaging and delivery details"
-          : "Tell us about your inquiry"}
+          ? tr("Quantity, packaging and delivery details", locale)
+          : tr("Tell us about your inquiry", locale)}
         <textarea className={`${field} min-h-36`} required />
       </label>
       <div className="mt-6">
-        <InquiryActions />
+        <InquiryActions locale={locale} />
       </div>
     </form>
   );
@@ -924,15 +934,15 @@ function Inner({ path, locale }: { path: string; locale: "en" | "am" }) {
   if (path === "/products")
     return (
       <>
-        <Section eyebrow="Products" title="Our salt products">
+        <Section locale={locale} eyebrow="Products" title="Our salt products">
           <p className="mb-12 max-w-2xl text-xl leading-9 text-neutral-700 dark:text-neutral-300">
             Edible, industrial and livestock salt from the Godusbo reserve,
             purified and packed in the quantities you need.
           </p>
-          <Products prefix={prefix} />
+          <Products prefix={prefix} locale={locale} />
         </Section>
-        <Section title="Product inquiry">
-          <ContactForm quote />
+        <Section locale={locale} title="Product inquiry">
+          <ContactForm quote locale={locale} />
         </Section>
       </>
     );
@@ -969,17 +979,17 @@ function Inner({ path, locale }: { path: string; locale: "en" | "am" }) {
           ];
     return (
       <>
-        <Section eyebrow="Product information" title={product[0] as string}>
+        <Section locale={locale} eyebrow="Product information" title={product[0] as string}>
           <div className="grid items-start gap-12 lg:grid-cols-[1fr_0.8fr]">
             <div>
               <p className="text-xl leading-9 text-neutral-700 dark:text-neutral-300">
-                {product[1] as string}
+                {tr(product[1] as string, locale)}
               </p>
               <Link
                 href={`${prefix}/quote`}
                 className="mt-8 inline-flex rounded-md bg-green-800 px-6 py-3 font-bold text-white"
               >
-                Request a quote
+                {tr("Request a quote", locale)}
               </Link>
             </div>
             <ul className="divide-y divide-neutral-200 border-y border-neutral-200 dark:divide-neutral-800 dark:border-neutral-800">
@@ -989,44 +999,43 @@ function Inner({ path, locale }: { path: string; locale: "en" | "am" }) {
                     className="mt-1 shrink-0 text-green-800 dark:text-green-300"
                     size={18}
                   />
-                  {item}
+                  {tr(item, locale)}
                 </li>
               ))}
             </ul>
           </div>
         </Section>
-        <Section title="Product photographs">
+        <Section locale={locale} title="Product photographs">
           <ImageSlider
             images={godcusboProductImages}
             alt="GODCUSBO salt product"
             compact
           />
         </Section>
-        <Section title="Tell us what you need">
-          <ContactForm quote />
+        <Section locale={locale} title="Tell us what you need">
+          <ContactForm quote locale={locale} />
         </Section>
       </>
     );
   }
   if (path === "/gallery")
     return (
-      <Section title="Photos and videos">
+      <Section locale={locale} title="Photos and videos">
         <p className="mb-10 max-w-2xl text-xl leading-9 text-neutral-700 dark:text-neutral-300">
-          Our reserve, our people, our salt.
+          {tr("Our reserve, our people, our salt.", locale)}
         </p>
         <GalleryGrid images={godcusboImages} />
       </Section>
     );
   if (path === "/quote" || path === "/contact")
     return (
-      <Section title={path === "/quote" ? "Request a quote" : "Contact us"}>
+      <Section locale={locale} title={path === "/quote" ? "Request a quote" : "Contact us"}>
         <div className="grid gap-12 lg:grid-cols-[1fr_0.7fr]">
-          <ContactForm quote={path === "/quote"} />
+          <ContactForm quote={path === "/quote"} locale={locale} />
           <div className="border-t-2 border-green-800 pt-6 dark:border-green-400">
             <h3 className="text-2xl font-bold">GODCUSBO</h3>
             <p className="mt-5 leading-8 text-neutral-700 dark:text-neutral-300">
-              Investors, buyers, distributors, importers, members and partners
-              can contact our team directly.
+              {tr("Investors, buyers, distributors, importers, members and partners can contact our team directly.", locale)}
             </p>
             <div className="mt-6 grid gap-4">
               <a
@@ -1066,7 +1075,7 @@ function Inner({ path, locale }: { path: string; locale: "en" | "am" }) {
                 className="flex items-center gap-3 font-semibold"
               >
                 <MessageCircle className="text-green-800" size={18} />
-                WhatsApp
+                {tr("WhatsApp", locale)}
               </a>
             </div>
             <p className="mt-6 leading-8 text-neutral-700 dark:text-neutral-300">
@@ -1080,9 +1089,9 @@ function Inner({ path, locale }: { path: string; locale: "en" | "am" }) {
   const data = pageData[path];
   if (!data)
     return (
-      <Section title="We could not find that page">
+      <Section locale={locale} title="We could not find that page">
         <p className="text-xl text-neutral-600 dark:text-neutral-300">
-          The page may have moved.
+          {tr("The page may have moved.", locale)}
         </p>
         <Link
           href={prefix || "/"}
@@ -1094,9 +1103,9 @@ function Inner({ path, locale }: { path: string; locale: "en" | "am" }) {
     );
   return (
     <>
-      <Section eyebrow="GODCUSBO" title={data.title}>
+      <Section locale={locale} eyebrow="GODCUSBO" title={data.title}>
         <p className="mb-12 max-w-3xl text-xl leading-9 text-neutral-700 dark:text-neutral-300">
-          {data.intro}
+          {tr(data.intro, locale)}
         </p>
         <div className="grid gap-x-12 gap-y-10 md:grid-cols-2">
           {data.sections.map(([title, copy]) => (
@@ -1104,16 +1113,16 @@ function Inner({ path, locale }: { path: string; locale: "en" | "am" }) {
               className="border-t-2 border-green-800 pt-5 dark:border-green-400"
               key={title}
             >
-              <h3 className="text-2xl font-bold">{title}</h3>
+              <h3 className="text-2xl font-bold">{tr(title, locale)}</h3>
               <p className="mt-3 max-w-xl leading-8 text-neutral-600 dark:text-neutral-300">
-                {copy}
+                {tr(copy, locale)}
               </p>
             </article>
           ))}
         </div>
       </Section>
       {["/about", "/production", "/community", "/centers"].includes(path) && (
-        <Section title="GODCUSBO at work">
+        <Section locale={locale} title="GODCUSBO at work">
           <ImageSlider
             images={
               path === "/about" || path === "/community"
@@ -1126,19 +1135,18 @@ function Inner({ path, locale }: { path: string; locale: "en" | "am" }) {
         </Section>
       )}
       {path === "/invest" && (
-        <Section dark title="Discuss an opportunity">
+        <Section locale={locale} dark title="Discuss an opportunity">
           <p className="max-w-2xl text-xl leading-9 text-green-50">
-            Terms are discussed directly with our management and shaped around
-            each partner&apos;s goals.
+            {tr("Terms are discussed directly with our management and shaped around each partner's goals.", locale)}
           </p>
           <div className="mt-7">
-            <InquiryActions />
+            <InquiryActions locale={locale} />
           </div>
         </Section>
       )}
       {path === "/partnerships" && (
-        <Section title="Start a conversation">
-          <InquiryActions />
+        <Section locale={locale} title="Start a conversation">
+          <InquiryActions locale={locale} />
         </Section>
       )}
     </>
@@ -1154,7 +1162,7 @@ export default function GodcusboSiteRebuilt({
 }) {
   return (
     <>
-      <Header locale={locale} />
+      <Header locale={locale} currentPath={path} />
       <HeaderBehavior />
       <PageTransition key={`${locale}:${path}`}>
         <main>
@@ -1163,7 +1171,7 @@ export default function GodcusboSiteRebuilt({
       </PageTransition>
       <Footer locale={locale} />
       <ReturnToTop />
-      <StickyActionBar excluded={path === "/quote" || path === "/contact"} />
+      <StickyActionBar excluded={path === "/quote" || path === "/contact"} locale={locale} />
     </>
   );
 }
