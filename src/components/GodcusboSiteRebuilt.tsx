@@ -181,7 +181,7 @@ function Header({ locale, currentPath }: { locale: Locale; currentPath: string }
             priority
           />
           <span className="hidden font-extrabold tracking-tight text-neutral-900 dark:text-white sm:block">
-            GODCUSBO
+            Afdher
           </span>
         </Link>
         <nav className="hidden items-center gap-1 xl:flex">
