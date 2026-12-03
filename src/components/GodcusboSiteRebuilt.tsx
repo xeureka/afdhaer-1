@@ -214,6 +214,15 @@ function Header({ locale, currentPath }: { locale: Locale; currentPath: string }
           >
             <MessageCircle size={18} />
           </a>
+          <a
+            href={facebook}
+            target="_blank"
+            rel="noreferrer"
+            aria-label="Facebook"
+            className="button-polish rounded-md border border-green-200 p-2.5 text-green-800 dark:border-green-800 dark:text-green-300"
+          >
+            <Facebook size={18} />
+          </a>
           <div
             className="inline-flex items-center rounded-md border border-neutral-200 p-0.5 text-xs font-bold dark:border-neutral-700"
             aria-label={tr("Language", locale)}
