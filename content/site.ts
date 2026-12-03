@@ -18,6 +18,11 @@ export const siteContent = {
     { id: "livestock-salt", name: "Livestock salt", href: "/products/livestock-salt", description: "Salt for herders, farms, and feed suppliers.", specifications: ["Packaging and guidance available on request"] },
   ],
   branches: ["Jigjiga", "Godey", "Harar", "Dire Dawa", "Negele Borana", "Adama", "Addis Ababa", "Bale Robe", "Gindhir"],
+  officeContacts: [
+    { office: "Jigjiga", phone: "0939980187" },
+    { office: "Godusbo", phone: "0915332081" },
+    { office: "Addis Ababa", phone: "0935000008" },
+  ],
   facts: {
     members: { value: 4295, status: "needs-client-confirmation" },
     permanentStaff: { value: 315, status: "needs-client-confirmation" },

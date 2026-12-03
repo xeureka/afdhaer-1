@@ -35,6 +35,7 @@ import {
 } from "@/lib/root-media";
 import { useEffect, useState } from "react";
 import { translate, type Locale } from "@/lib/i18n";
+import { siteContent } from "../../content/site";
 
 const phone = "0915332081";
 const phoneHref = "tel:+251915332081";
@@ -63,6 +64,7 @@ const branches = [
   "Bale Robe",
   "Gindhir",
 ];
+const officeContacts = siteContent.officeContacts;
 function tr(value: string, locale: Locale) {
   return translate(locale, value);
 }
@@ -535,13 +537,41 @@ function Home({ locale }: { locale: "en" | "am" }) {
             </div>
             <div>
               <dt className="text-sm text-neutral-500">{tr("Branch offices", locale)}</dt>
-              <dd className="mt-1 text-xl font-bold">9</dd>
+              <dd className="mt-1 text-xl font-bold">3</dd>
             </div>
             <div>
               <dt className="text-sm text-neutral-500">{tr("Head office", locale)}</dt>
               <dd className="mt-1 text-xl font-bold">Godusbo</dd>
             </div>
           </dl>
+        </div>
+        <div className="mt-10 overflow-x-auto border-y border-neutral-200 dark:border-neutral-800">
+          <table className="w-full min-w-[28rem] text-left text-sm">
+            <caption className="sr-only">{tr("Office contacts", locale)}</caption>
+            <thead className="border-b border-neutral-200 text-xs uppercase tracking-[0.08em] text-neutral-500 dark:border-neutral-800">
+              <tr>
+                <th className="px-4 py-3 font-semibold">{tr("Office", locale)}</th>
+                <th className="px-4 py-3 font-semibold">{tr("Contact number", locale)}</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-neutral-200 dark:divide-neutral-800">
+              {officeContacts.map(({ office, phone: officePhone }) => (
+                <tr key={office}>
+                  <th scope="row" className="px-4 py-4 font-semibold text-neutral-900 dark:text-white">
+                    {office}
+                  </th>
+                  <td className="px-4 py-4">
+                    <a
+                      className="select-text text-green-800 underline-offset-4 hover:underline dark:text-green-300"
+                      href={`tel:${officePhone.replace(/^0/, "+251")}`}
+                    >
+                      {officePhone}
+                    </a>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
       </Section>
       <Section
@@ -766,21 +796,37 @@ const pageData: Record<
     ],
   },
   "/invest": {
-    title: "Invest with GODCUSBO",
+    title: "Investment opportunities",
     intro:
-      "A member-owned salt cooperative with a natural reserve, a growing network and a clear ambition to expand.",
+      "Invest in the future of GODCUSBO salt production. We welcome investors, development partners and international companies interested in sustainable growth in Afdher Zone, Somali Region, Ethiopia.",
     sections: [
       [
-        "The opportunity",
-        "Potential areas include production expansion, processing and packaging, equipment and technology, storage and logistics, transport and export readiness.",
+        "Salt production expansion",
+        "We are seeking investment to increase salt production capacity, improve efficiency and introduce modern technologies.",
       ],
       [
-        "A transparent partner",
-        "The general assembly meets every six months, and shareholders elect leaders every three years.",
+        "Water supply and solar infrastructure",
+        "Investment can support solar-powered water pumping systems, water canals, protected pipelines and reliable water access for salt production communities.",
       ],
       [
-        "How to start",
-        "Introduce yourself by email or WhatsApp. Our management can discuss the opportunity and the information you need directly.",
+        "Modern salt processing factory",
+        "We welcome investors interested in a modern factory for washing, refining, iodization, packaging and quality control.",
+      ],
+      [
+        "Transportation and logistics",
+        "Investment opportunities include heavy-duty salt transport trucks, improved road infrastructure and modern logistics and distribution systems.",
+      ],
+      [
+        "Partnership opportunities",
+        "GODCUSBO is open to public-private partnerships, joint investment agreements, equipment financing, technical cooperation and development partnerships.",
+      ],
+      [
+        "Why invest in GODCUSBO",
+        "A natural salt reserve, opportunities to serve domestic and regional markets, potential employment creation and long-term business partnerships.",
+      ],
+      [
+        "Who we welcome",
+        "Investors, international companies, financial institutions and development organizations interested in working with GODCUSBO.",
       ],
     ],
   },
@@ -1115,7 +1161,7 @@ function Inner({ path, locale }: { path: string; locale: "en" | "am" }) {
           ))}
         </div>
       </Section>
-      {["/about", "/production", "/community", "/centers"].includes(path) && (
+      {["/about", "/production", "/community", "/centers", "/invest"].includes(path) && (
         <Section locale={locale} title="GODCUSBO at work">
           <ImageSlider
             images={
@@ -1129,9 +1175,9 @@ function Inner({ path, locale }: { path: string; locale: "en" | "am" }) {
         </Section>
       )}
       {path === "/invest" && (
-        <Section locale={locale} dark title="Discuss an opportunity">
+        <Section locale={locale} dark title="Let's build the future together">
           <p className="max-w-2xl text-xl leading-9 text-green-50">
-            {tr("Terms are discussed directly with our management and shaped around each partner's goals.", locale)}
+            {tr("Contact us to explore investment and partnership opportunities. Terms are discussed directly with our management and shaped around each partner's goals.", locale)}
           </p>
           <div className="mt-7">
             <InquiryActions locale={locale} />

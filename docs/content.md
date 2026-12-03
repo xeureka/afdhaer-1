@@ -560,20 +560,22 @@ Process timeline, offer list in a mint panel, a bordered "Information buyers nee
 
 **COPY**
 
-- H1: **Invest with GODCUSBO**
-- Lead: Our objective is not just to have a website. It is to build a strong international business identity that creates trust and opens the door to investment and long-term partnership.
-- **The opportunity.** GODCUSBO is a member-owned salt production and trading cooperative with a natural reserve at Godusbo, a growing branch network and a clear ambition: to become a leading salt production and trading company in Ethiopia and to expand across Africa and international markets.
-- **Why invest.** (four cards as H10)
-- **Where investment can make a difference.** Production expansion | Processing and packaging | Equipment and technology | Storage and logistics | Transport fleet | Export readiness
-- **A transparent partner.** Our general assembly meets every six months to review income and expenditure, profits and losses, performance and management accountability, and our leaders are elected every three years.
-- **Who we are looking for.** Local and international investors, strategic business partners, and companies interested in distribution, technology and joint ventures.
-- **How we start.** 1. Introduce yourself with the form below. 2. Our management reviews your message and replies personally. 3. We discuss the opportunity, share the information you need, and explore a partnership that suits both sides.
-- Investor inquiry form (fields in Part 6).
-- Note under the form: Terms are discussed directly with our management and shaped around each partner's goals.
+- H1: **Investment opportunities**
+- Lead: Invest in the future of GODCUSBO salt production. We welcome investors, development partners and international companies interested in sustainable growth in Afdher Zone, Somali Region, Ethiopia.
+- **Salt production expansion.** Increase salt production capacity, improve efficiency and introduce modern technologies.
+- **Water supply and solar infrastructure.** Develop solar-powered water pumping systems, water canals, protected pipelines and reliable water access for salt production communities.
+- **Modern salt processing factory.** Establish a modern factory for washing, refining, iodization, packaging and quality control.
+- **Transportation and logistics.** Invest in heavy-duty salt transport trucks, improved road infrastructure and modern logistics and distribution systems.
+- **Partnership opportunities.** Public-private partnerships, joint investment agreements, equipment financing, technical cooperation and development partnerships.
+- **Why invest in GODCUSBO.** A natural salt reserve, opportunities to serve domestic and regional markets, potential employment creation and long-term business partnerships.
+- **Who we welcome.** Investors, international companies, financial institutions and development organizations interested in working with GODCUSBO.
+- **How we start.** Contact us by email or WhatsApp. Our management reviews the opportunity and discusses the information and terms directly with each partner.
+- Investor inquiry actions: contact the management team by email or WhatsApp.
+- Note under the actions: Terms are discussed directly with our management and shaped around each partner's goals.
 - [TODO(client): investor brief PDF, opportunity details, capital needs, project descriptions]
 
 **DESIGN**
-Opens with a forest-green hero band and large display type. Alternating dark and light bands. The investor form sits on a mint panel. Shows a bordered "Download investor brief" button only when a PDF exists. Adds a thin governance trust strip (assembly every 6 months, election every 3 years).
+Opens with the existing inner-page structure, investment opportunity sections, a production image slider and a direct contact CTA. Shows a bordered "Download investor brief" button only when a PDF exists. Adds a thin governance trust strip (assembly every 6 months, election every 3 years) when supported content is available.
 
 ## /partnerships
 
