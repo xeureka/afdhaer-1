@@ -58,6 +58,17 @@ import photo_42_2026_12_02_21_24_26 from "../../images/photo_42_2026-12-02_21-24
 import photo_43_2026_12_02_21_24_26 from "../../images/photo_43_2026-12-02_21-24-26.jpg";
 import photo_44_2026_12_02_21_24_26 from "../../images/photo_44_2026-12-02_21-24-26.jpg";
 import photo_45_2026_12_02_21_24_26 from "../../images/photo_45_2026-12-02_21-24-26.jpg";
+import photo_46_salt_bags from "../../images/photo_46_salt_bags.png";
+import photo_47_open_salt_bag from "../../images/photo_47_open_salt_bag.png";
+import photo_48_green_salt_sack from "../../images/photo_48_green_salt_sack.png";
+import photo_49_packaging_line from "../../images/photo_49_packaging_line.png";
+import photo_50_factory_interior from "../../images/photo_50_factory_interior.png";
+import photo_51_factory_salt_bags from "../../images/photo_51_factory_salt_bags.png";
+import photo_52_iodized_salt_pack from "../../images/photo_52_iodized_salt_pack.png";
+import photo_53_salt_pack_in_vehicle from "../../images/photo_53_salt_pack_in_vehicle.png";
+import photo_54_packaging_equipment from "../../images/photo_54_packaging_equipment.png";
+import photo_55_filling_machine from "../../images/photo_55_filling_machine.png";
+import photo_56_control_panel from "../../images/photo_56_control_panel.png";
 import photo_4_2026_12_02_12_41_09 from "../../images/photo_4_2026-12-02_12-41-09.jpg";
 import photo_4_2026_12_02_21_24_26 from "../../images/photo_4_2026-12-02_21-24-26.jpg";
 import photo_5_2026_12_02_12_41_09 from "../../images/photo_5_2026-12-02_12-41-09.jpg";
@@ -77,6 +88,11 @@ export const rootProductImages: StaticImageData[] = [
   photo_12_2026_12_02_12_41_09,
   photo_15_2026_12_02_12_41_09,
   photo_16_2026_12_02_12_41_09,
+  photo_46_salt_bags,
+  photo_47_open_salt_bag,
+  photo_48_green_salt_sack,
+  photo_52_iodized_salt_pack,
+  photo_53_salt_pack_in_vehicle,
 ];
 export const rootProductionImages: StaticImageData[] = [
   photo_14_2026_12_02_12_41_09,
@@ -86,6 +102,12 @@ export const rootProductionImages: StaticImageData[] = [
   photo_2026_12_02_12_41_47,
   photo_2026_12_02_12_41_49,
   photo_2026_12_02_12_41_51,
+  photo_49_packaging_line,
+  photo_50_factory_interior,
+  photo_51_factory_salt_bags,
+  photo_54_packaging_equipment,
+  photo_55_filling_machine,
+  photo_56_control_panel,
 ];
 export const rootPeopleImages: StaticImageData[] = [
   photo_12_2026_12_02_21_24_26,
@@ -118,6 +140,8 @@ export const rootHomeImages: StaticImageData[] = [
   photo_14_2026_12_02_12_41_09,
   photo_2026_12_02_12_41_47,
   photo_12_2026_12_02_21_24_26,
+  photo_51_factory_salt_bags,
+  photo_52_iodized_salt_pack,
 ];
 
 export const rootGalleryImages: StaticImageData[] = [
@@ -191,4 +215,15 @@ export const rootGalleryImages: StaticImageData[] = [
   photo_8_2026_12_02_21_24_26,
   photo_9_2026_12_02_12_41_09,
   photo_9_2026_12_02_21_24_26,
+  photo_46_salt_bags,
+  photo_47_open_salt_bag,
+  photo_48_green_salt_sack,
+  photo_49_packaging_line,
+  photo_50_factory_interior,
+  photo_51_factory_salt_bags,
+  photo_52_iodized_salt_pack,
+  photo_53_salt_pack_in_vehicle,
+  photo_54_packaging_equipment,
+  photo_55_filling_machine,
+  photo_56_control_panel,
 ];

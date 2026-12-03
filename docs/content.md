@@ -53,7 +53,7 @@ Version 1 | English master copy | Single source of truth for the development age
 | `{{branches}}`      | 9                                                                               | Plus the Godusbo head office.                                                                                           |
 | Committees          | Steering/Meeting 7, Accounting 5, Auditing and Follow-up 2, Cooperative Board 7 | One brochure says the Board has 9. Confirm.                                                                             |
 | Standard on packs   | CES 70:2017                                                                     | Never animated or counted. Confirm the certificate.                                                                     |
-| Iodine level        | 20-40 mg/kg                                                                     | From the product label.                                                                                                 |
+| Iodine level        | 20-40 mg/kg for iodized common salt at production; 30-40 mg/kg for table salt at production | Confirm the applicable product classification and documentation. |
 | Current batch dates | MFG June 2025, EXP June 2028                                                    | From the product label.                                                                                                 |
 | Governance rhythm   | General assembly every 6 months; elections every 3 years                        | From the client.                                                                                                        |
 
@@ -204,7 +204,7 @@ Left: image in an arch frame with a small bordered caption chip "Godusbo, Hargel
 
 - Heading: Why partners and customers choose GODCUSBO
 - Tile 1, **A natural salt reserve.** Our head office sits on the Godusbo reserve, a natural source of salt that lets us produce at the source.
-- Tile 2, **Quality you can check.** Our iodized table salt carries 20-40 mg of iodine per kg and is labelled to CES 70:2017, with the production and expiry dates printed on every pack.
+- Tile 2, **Quality you can check.** Edible salt must be iodized in accordance with Ethiopian Standard CES 70:2017. Iodine content must meet the specified limits at production, and packaging must clearly display the production date, expiry date, batch number, iodine content, and other required labeling information.
 - Tile 3, **Owned by its members.** {{members}} cooperative members share in our success, and the cooperative answers to them.
 - Tile 4, **A network across Ethiopia.** A head office and nine branch and agency offices help us deliver salt to customers in many parts of the country.
 - Tile 5, **Real jobs, real families.** {{permanent}} permanent professionals and {{temporary}} seasonal workers, with about {{families}} families benefiting indirectly.
@@ -231,7 +231,7 @@ Mint panel with a 2px border. Four big stat tiles (display size, tabular numeral
 **COPY**
 
 - Heading: Three kinds of salt, one standard of care
-- **Iodized Edible Salt.** Everyday table salt, iodized for healthy families. Sold in 500 g retail jars and 50 kg bags. [View product]
+- **Iodized Edible Salt.** Edible salt must be iodized in accordance with Ethiopian Standard CES 70:2017. Iodine content must meet the specified production limits, and packaging must clearly display the required labeling information. Sold in 500 g retail jars and 50 kg bags. [View product]
 - **Industrial Salt.** Pure, dependable salt for manufacturers and processing industries, supplied in quantities that suit your plant. Specifications on request. [View product]
 - **Livestock Salt.** Salt for herders, farms and feed suppliers, packed in practical quantities. Specifications on request. [View product]
 - Mini button on each card: Request price
@@ -247,7 +247,7 @@ Three arch-topped mint frames, each with a product cut-out overlapping the top e
 - Step 1, **The reserve.** Natural salt found at Godusbo, our home and head office.
 - Step 2, **Dug with the right equipment.** We use and keep developing machines and equipment for digging and producing salt.
 - Step 3, **Purified.** Salt is purified before it goes anywhere near a pack.
-- Step 4, **Iodized.** Our edible salt is iodized to 20-40 mg/kg.
+- Step 4, **Iodized.** Edible salt must be iodized in accordance with Ethiopian Standard CES 70:2017. Iodine content must meet the specified production limits.
 - Step 5, **Packed in the right sizes.** Prepared in different quantities, from 500 g jars to 50 kg bags.
 - Step 6, **Delivered through our branches.** Branch and agency offices carry salt to customers across the country.
 - Band under the section: Want to see how it works? Talk to us. [WhatsApp us] [Request a Quote]
@@ -382,7 +382,7 @@ Full-width horizontal slider of bordered rounded images with captions, lightbox 
 
 **COPY**
 
-- **What is iodized salt, and why does it matter?** Iodine is a nutrient the body needs. Our iodized salt contains 20-40 mg of iodine per kg and helps protect families from iodine-deficiency problems such as goiter.
+- **What is iodized salt, and why does it matter?** Iodine is a nutrient the body needs. Edible salt must be iodized in accordance with Ethiopian Standard CES 70:2017, with production limits of 20-40 mg/kg for iodized common salt and 30-40 mg/kg for table salt.
 - **What pack sizes do you offer?** 500 g retail jars and 50 kg bags. Other quantities can be discussed.
 - **Do you sell industrial and livestock salt?** Yes. Contact us with your needs and quantities and we will share specifications.
 - **Where can I buy your salt?** Through our head office in Godusbo and our branch and agency offices in Jigjiga, Godey, Harar, Dire Dawa, Negele Borana, Adama, Addis Ababa, Bale Robe and Gindhir.
@@ -449,7 +449,7 @@ Alternating white and mint-wash bands. Story in a two-column layout with an arch
 - H1: Our salt products
 - Intro: Edible, industrial and livestock salt from the Godusbo reserve, purified and packed in the quantities you need.
 - Three large arch cards (copy as H6) and a comparison table: Use | Pack sizes | Standard | Specification | Order
-  - Edible: Table and cooking | 500 g, 50 kg | CES 70:2017 | Iodine 20-40 mg/kg | Request a quote
+- Edible: Table and cooking | 500 g, 50 kg | CES 70:2017 | 20-40 mg/kg common salt; 30-40 mg/kg table salt at production; required labeling | Request a quote
   - Industrial: Manufacturing and processing | Bulk [TODO(client)] | [TODO(client)] | On request | Request a quote
   - Livestock: Animal feeding | [TODO(client)] | [TODO(client)] | On request | Request a quote
 
@@ -461,8 +461,8 @@ Arch cards on top, bordered comparison table (1px dividers, sticky header) below
 **COPY**
 
 - H1: GODCUSBO Iodized Edible Salt
-- Lead: Everyday salt for healthier families. Purified at the source and iodized to the recommended level.
-- Key facts: Iodine 20-40 mg/kg | 500 g retail jar and 50 kg bag | Labelled to CES 70:2017 | Production and expiry dates printed on every pack | Current batch: produced June 2025, expires June 2028
+- Lead: Edible salt must be iodized in accordance with Ethiopian Standard CES 70:2017.
+- Key facts: 20-40 mg/kg for iodized common salt at production | 30-40 mg/kg for table salt at production | 500 g retail jar and 50 kg bag | Packaging must display the production date, expiry date, batch number, iodine content and other required labeling information | Current batch: produced June 2025, expires June 2028
 - Why iodized salt: Iodine is essential for health. Using iodized salt helps prevent iodine-deficiency disorders such as goiter and problems with mental development, hearing and sight.
 - Health line (from the label): Use only iodized salt for your health.
 - Packaging: **500 g jar.** Easy retail size for households and shops. **50 kg bag.** Bulk size for wholesalers and food businesses.
@@ -502,7 +502,7 @@ Same template as industrial, with a herd or pastoral photo slider [TODO(client)]
 - H1: Production, capacity and infrastructure
 - Intro: Everything starts at the Godusbo reserve and ends in a clean, labelled pack.
 - **The process.** (six steps as H7)
-- **Quality.** Purification before packing. Edible salt iodized to 20-40 mg/kg. Packs labelled to CES 70:2017 with production and expiry dates.
+- **Quality.** Edible salt must be iodized in accordance with Ethiopian Standard CES 70:2017. Iodine content must meet the specified production limits. Packaging must clearly display the production date, expiry date, batch number, iodine content, and other required labeling information.
 - **Capacity and infrastructure.** Spec card from H8 in full. [TODO(client)]
 - **Equipment.** We use and continue to develop machines and equipment for digging and producing salt. [TODO(client): equipment list and photos]
 - **Expansion plans.** We aim to produce more, with higher purity and modern methods, to serve a growing home market and to reach African and international customers. [TODO(client): milestones and timing]

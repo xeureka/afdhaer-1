@@ -434,7 +434,7 @@ function Products({ prefix = "", locale = "en" }: { prefix?: string; locale?: Lo
   const products: [string, string, string, StaticImageData][] = [
     [
       "Iodized edible salt",
-      "For homes, shops and food businesses. 500 g retail jars and 50 kg bags.",
+      "Edible salt must be iodized in accordance with Ethiopian Standard CES 70:2017. Iodine content must meet the specified limits at production, and packaging must clearly display the required labeling information.",
       "/products/edible-salt",
       godcusboProductImages[0],
     ],
@@ -749,7 +749,7 @@ const pageData: Record<
       ],
       [
         "Quality information",
-        "Edible salt is iodized to 20–40 mg/kg and packaging carries production and expiry dates. CES 70:2017 is printed on the pack.",
+        "Edible salt must be iodized in accordance with Ethiopian Standard CES 70:2017. Iodine content must meet the specified limits: 20–40 mg/kg for iodized common salt at production, and 30–40 mg/kg for table salt at production. Packaging must clearly display the production date, expiry date, batch number, iodine content, and other required labeling information.",
       ],
       [
         "Built to grow",
@@ -990,11 +990,13 @@ function Inner({ path, locale }: { path: string; locale: "en" | "am" }) {
     const product = path.includes("edible")
       ? [
           "GODCUSBO iodized edible salt",
-          "Everyday salt for healthier families. Purified at the source and iodized to 20–40 mg/kg.",
+          "Edible salt must be iodized in accordance with Ethiopian Standard CES 70:2017. Iodine content must meet the specified limits at production, and packaging must clearly display the required labeling information.",
           [
             "500 g retail jar",
             "50 kg bag",
-            "CES 70:2017 printed on pack",
+            "Edible salt must be iodized in accordance with Ethiopian Standard CES 70:2017.",
+            "Iodine content must meet the specified limits: 20–40 mg/kg for iodized common salt at production, and 30–40 mg/kg for table salt at production.",
+            "Packaging must clearly display the production date, expiry date, batch number, iodine content, and other required labeling information.",
             "Current batch produced June 2025, expires June 2028",
           ],
         ]

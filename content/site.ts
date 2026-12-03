@@ -13,7 +13,7 @@ export const siteContent = {
     facebook: "https://web.facebook.com/profile.php?id=61596851503709",
   },
   products: [
-    { id: "edible-salt", name: "Iodized edible salt", href: "/products/edible-salt", description: "Everyday table salt, iodized for healthy families.", specifications: ["20-40 mg/kg iodine", "500 g and 50 kg packs", "CES 70:2017 printed on pack"] },
+    { id: "edible-salt", name: "Iodized edible salt", href: "/products/edible-salt", description: "Edible salt must be iodized in accordance with Ethiopian Standard CES 70:2017.", specifications: ["20–40 mg/kg for iodized common salt at production", "30–40 mg/kg for table salt at production", "Production date, expiry date, batch number, iodine content and required labeling information"] },
     { id: "industrial-salt", name: "Industrial salt", href: "/products/industrial-salt", description: "Salt for manufacturers and processing industries.", specifications: ["Specifications available on request"] },
     { id: "livestock-salt", name: "Livestock salt", href: "/products/livestock-salt", description: "Salt for herders, farms, and feed suppliers.", specifications: ["Packaging and guidance available on request"] },
   ],
