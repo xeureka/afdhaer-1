@@ -34,10 +34,10 @@ Version 1 | English master copy | Single source of truth for the development age
 
 ## 1.2 Contact details
 
-- Phones: +251 91 533 2081 and +251 93 500 0008 (primary); +251 93 073 2800 and +251 92 925 3376 (printed on product packs, secondary)
-- WhatsApp: +251 91 533 2081 (prefilled message in the active language)
-- Email: <afdhersaltproduction@gmail.com> (the client's message shows a stray space; use it without the space)
-- Facebook: Afdher Salt Production (also the "Godcusbo" page)
+- Phones: 0915332081 and +251 93 500 0008 (primary); +251 93 073 2800 and +251 92 925 3376 (printed on product packs, secondary)
+- WhatsApp: 0915332081 (prefilled message in the active language)
+- Email: <afdherswalaalaha@gmail.com>
+- Facebook: <https://web.facebook.com/profile.php?id=61596851503709>
 - Head office: Godusbo town, Hargele District, Afdher Zone, Somali Region, Ethiopia
 - Representative office: Jigjiga
 - Branch and agency offices: Jigjiga, Godey, Harar, Dire Dawa, Negele Borana, Adama, Addis Ababa, Bale Robe, Gindhir
@@ -718,7 +718,7 @@ Button: Request my quote | Success: **Quote request received.** Reference {{code
 
 ## Common behavior
 
-Validation messages are friendly and specific ("Please enter a valid email address"). A hidden honeypot and rate limiting reduce spam. Every submission is emailed to <afdhersaltproduction@gmail.com>. A WhatsApp button always offers a prefilled summary as a fallback.
+Validation messages are friendly and specific ("Please enter a valid email address"). A hidden honeypot and rate limiting reduce spam. Every submission is emailed to <afdherswalaalaha@gmail.com>. A WhatsApp button always offers a prefilled summary as a fallback.
 
 ---
 

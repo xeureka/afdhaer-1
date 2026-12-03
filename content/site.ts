@@ -6,11 +6,11 @@ export const siteContent = {
     headOffice: "Godusbo town, Hargele District, Afdher Zone, Somali Region, Ethiopia",
   },
   contact: {
-    primaryPhone: "+251 91 533 2081",
+    primaryPhone: "0915332081",
     secondaryPhone: "+251 93 500 0008",
     whatsapp: "https://wa.me/251915332081",
-    email: "afdhersaltproduction@gmail.com",
-    facebook: "https://www.facebook.com/AfdherSaltProduction",
+    email: "afdherswalaalaha@gmail.com",
+    facebook: "https://web.facebook.com/profile.php?id=61596851503709",
   },
   products: [
     { id: "edible-salt", name: "Iodized edible salt", href: "/products/edible-salt", description: "Everyday table salt, iodized for healthy families.", specifications: ["20-40 mg/kg iodine", "500 g and 50 kg packs", "CES 70:2017 printed on pack"] },

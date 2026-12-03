@@ -12,7 +12,6 @@ import {
   MessageCircle,
   Music2,
   Phone,
-  Send,
 } from "lucide-react";
 import NetworkSlider from "@/components/NetworkSlider";
 import StatCounter from "@/components/StatCounter";
@@ -37,11 +36,12 @@ import {
 import { useEffect, useState } from "react";
 import { translate, type Locale } from "@/lib/i18n";
 
-const phone = "+251 91 533 2081";
+const phone = "0915332081";
+const phoneHref = "tel:+251915332081";
 const secondPhone = "+251 93 500 0008";
 const whatsapp = "https://wa.me/251915332081";
-const email = "afdhersaltproduction@gmail.com";
-const facebook = "https://www.facebook.com/AfdherSaltProduction";
+const email = "afdherswalaalaha@gmail.com";
+const facebook = "https://web.facebook.com/profile.php?id=61596851503709";
 const nav = [
   ["About", "/about"],
   ["Products", "/products"],
@@ -72,7 +72,7 @@ function ContactLinks() {
       <div className="flex flex-wrap gap-4 text-sm font-semibold text-green-900 dark:text-green-300">
         <a
           className="inline-flex items-center gap-2"
-          href={`tel:${phone.replaceAll(" ", "")}`}
+          href={phoneHref}
         >
           <Phone size={16} />
           {phone}
@@ -138,7 +138,7 @@ function ReturnToTop() {
 function SocialLinks() {
   return (
     <div className="flex flex-wrap gap-4" aria-label="Contact and social links">
-      <a href={`tel:${phone.replaceAll(" ", "")}`} aria-label={`Call ${phone}`}>
+      <a href={phoneHref} aria-label={`Call ${phone}`}>
         <Phone size={19} />
       </a>
       <a href={whatsapp} target="_blank" rel="noreferrer" aria-label="WhatsApp">
@@ -150,12 +150,6 @@ function SocialLinks() {
       <a href={facebook} target="_blank" rel="noreferrer" aria-label="Facebook">
         <Facebook size={19} />
       </a>
-      <span
-        title="Telegram link not supplied by the cooperative"
-        aria-label="Telegram link not configured"
-      >
-        <Send size={19} />
-      </span>
       <span
         title="TikTok link not supplied by the cooperative"
         aria-label="TikTok link not configured"
@@ -203,7 +197,7 @@ function Header({ locale, currentPath }: { locale: Locale; currentPath: string }
         </nav>
         <div className="flex items-center gap-2">
           <a
-            href={`tel:${phone.replaceAll(" ", "")}`}
+            href={phoneHref}
             aria-label={`Call ${phone}`}
             className="button-polish hidden rounded-md border border-neutral-200 p-2.5 text-green-800 md:inline-flex dark:border-neutral-700 dark:text-green-300"
           >
@@ -1039,7 +1033,7 @@ function Inner({ path, locale }: { path: string; locale: "en" | "am" }) {
             </p>
             <div className="mt-6 grid gap-4">
               <a
-                href={`tel:${phone.replaceAll(" ", "")}`}
+                href={phoneHref}
                 className="flex items-center gap-3 font-semibold"
               >
                 <Phone className="text-green-800" size={18} />
