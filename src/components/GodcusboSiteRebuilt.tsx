@@ -228,7 +228,7 @@ function Header({ locale, currentPath }: { locale: Locale; currentPath: string }
             className="inline-flex items-center rounded-md border border-neutral-200 p-0.5 text-xs font-bold dark:border-neutral-700"
             aria-label={tr("Language", locale)}
           >
-            {([["en", "EN"], ["am", "አማርኛ"], ["so", "Soomaali"]] as const).map(([code, label]) => (
+            {([["en", "EN"], ["am", "አማ"], ["so", "SOM"]] as const).map(([code, label]) => (
               <Link
                 key={code}
                 href={localizedPath(code)}
