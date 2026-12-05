@@ -21,7 +21,7 @@ export const siteContent = {
   officeContacts: [
     { office: "Jigjiga", phone: "0939980187" },
     { office: "Godusbo", phone: "0915332081" },
-    { office: "Addis Ababa", phone: "0935000008" },
+    { office: "Addis Ababa", phone: "0930732800" },
   ],
   facts: {
     members: { value: 4295, status: "needs-client-confirmation" },
