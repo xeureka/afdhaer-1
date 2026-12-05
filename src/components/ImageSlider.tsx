@@ -31,6 +31,8 @@ export default function ImageSlider({
     () => setCurrent((value) => (value - 1 + images.length) % images.length),
     [images.length],
   );
+  const mediaKey = (image: string | StaticImageData, index?: number) =>
+    `${typeof image === "string" ? image : image.src}-${index ?? "active"}`;
 
   useEffect(() => {
     if (paused || !playing || prefersReducedMotion || images.length < 2) return;
@@ -67,7 +69,7 @@ export default function ImageSlider({
         className={`relative ${compact ? "aspect-[16/9]" : "aspect-[16/10]"} bg-green-100 cursor-grab active:cursor-grabbing`}
       >
         <Image
-          key={String(images[current])}
+          key={mediaKey(images[current], current)}
           src={images[current]}
           alt={`${alt} ${current + 1}`}
           fill
@@ -104,7 +106,7 @@ export default function ImageSlider({
         {images.map((image, index) => (
           <button
             type="button"
-            key={String(image)}
+            key={mediaKey(image, index)}
             onClick={() => setCurrent(index)}
             aria-label={`${translate(locale, "Show image")} ${index + 1}`}
             className={`h-2 rounded-full transition-all ${index === current ? "w-6 bg-white" : "w-2 bg-white/60"}`}

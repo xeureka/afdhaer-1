@@ -65,7 +65,7 @@ export default function GalleryGrid({
         const key = typeof image === "string" ? image : image.src;
         return (
           <figure
-            key={key}
+            key={`${key}-${index}`}
             className={`relative mb-5 break-inside-avoid overflow-hidden rounded-2xl border border-neutral-200 bg-green-50 ${loaded[key] || failed[key] ? "" : "min-h-40"}`}
           >
             {!loaded[key] && !failed[key] && (

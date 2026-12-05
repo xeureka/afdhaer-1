@@ -1050,8 +1050,8 @@ function Inner({ path, locale }: { path: string; locale: Locale }) {
               </Link>
             </div>
             <ul className="divide-y divide-neutral-200 border-y border-neutral-200 dark:divide-neutral-800 dark:border-neutral-800">
-              {(product[2] as string[]).map((item) => (
-                <li className="flex gap-3 py-4" key={item}>
+              {(product[2] as string[]).map((item, index) => (
+                <li className="flex gap-3 py-4" key={`${item}-${index}`}>
                   <Check
                     className="mt-1 shrink-0 text-green-800 dark:text-green-300"
                     size={18}
@@ -1166,10 +1166,10 @@ function Inner({ path, locale }: { path: string; locale: Locale }) {
           {tr(data.intro, locale)}
         </p>
         <div className="grid gap-x-12 gap-y-10 md:grid-cols-2">
-          {data.sections.map(([title, copy]) => (
+          {data.sections.map(([title, copy], index) => (
             <article
               className="border-t-2 border-green-800 pt-5 dark:border-green-400"
-              key={title}
+              key={`${title}-${index}`}
             >
               <h3 className="text-2xl font-bold">{tr(title, locale)}</h3>
               <p className="mt-3 max-w-xl leading-8 text-neutral-600 dark:text-neutral-300">
