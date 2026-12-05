@@ -12,4 +12,5 @@
 - Confirm branch addresses, phones, and map locations.
 - Supply approved community photographs/captions and identify any people or projects.
 - Review all Amharic translations with a native speaker before publication.
+- Review all Somali translations with a native speaker before publication.
 - Confirm preferred inquiry response time and official business-domain email.

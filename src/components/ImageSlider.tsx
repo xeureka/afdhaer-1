@@ -5,15 +5,18 @@ import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 import { rootGalleryImages } from "@/lib/root-media";
 import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion";
+import { translate, type Locale } from "@/lib/i18n";
 
 export default function ImageSlider({
   images = rootGalleryImages,
   alt = "GODCUSBO salt cooperative",
   compact = false,
+  locale = "en",
 }: {
   images?: (string | StaticImageData)[];
   alt?: string;
   compact?: boolean;
+  locale?: Locale;
 }) {
   const [current, setCurrent] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -76,7 +79,7 @@ export default function ImageSlider({
       <button
         type="button"
         onClick={previous}
-        aria-label="Previous image"
+        aria-label={translate(locale, "Previous image")}
         className="button-polish absolute left-4 top-1/2 -translate-y-1/2 rounded-full bg-white/90 p-3 text-green-900 hover:bg-green-800 hover:text-white"
       >
         <ChevronLeft size={20} />
@@ -84,7 +87,7 @@ export default function ImageSlider({
       <button
         type="button"
         onClick={next}
-        aria-label="Next image"
+        aria-label={translate(locale, "Next image")}
         className="button-polish absolute right-4 top-1/2 -translate-y-1/2 rounded-full bg-white/90 p-3 text-green-900 hover:bg-green-800 hover:text-white"
       >
         <ChevronRight size={20} />
@@ -92,7 +95,7 @@ export default function ImageSlider({
       <button
         type="button"
         onClick={() => setPlaying((value) => !value)}
-        aria-label={playing ? "Pause slideshow" : "Play slideshow"}
+        aria-label={translate(locale, playing ? "Pause slideshow" : "Play slideshow")}
         className="button-polish absolute right-4 bottom-4 rounded-full border border-white/70 bg-black/35 p-2 text-white hover:bg-green-800"
       >
         {playing ? <Pause size={16} /> : <Play size={16} />}
@@ -103,7 +106,7 @@ export default function ImageSlider({
             type="button"
             key={String(image)}
             onClick={() => setCurrent(index)}
-            aria-label={`Show image ${index + 1}`}
+            aria-label={`${translate(locale, "Show image")} ${index + 1}`}
             className={`h-2 rounded-full transition-all ${index === current ? "w-6 bg-white" : "w-2 bg-white/60"}`}
           />
         ))}

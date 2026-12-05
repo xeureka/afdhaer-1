@@ -7,7 +7,7 @@ Version 1 | English master copy | Single source of truth for the development age
 - Every section has **COPY** (publish as written) followed by **DESIGN** (how it looks and behaves).
 - `{{double braces}}` are values read from `/content/site.ts`, so a number can be corrected in one place.
 - `[TODO(client)]` marks information we do not have. Never invent it. Show the designed placeholder described, and list it in `/docs/TODO-CLIENT.md`.
-- Languages: English (default) and Amharic only. No Somali language switching. Somali appears only inside proper names (the cooperative's Somali name and place names).
+- Languages: English (default), Amharic and Somali. Somali appears in the interface as an additional language and remains part of proper names and place names.
 - Amharic is translated from this English master in a casual, friendly tone (see Part 8).
 - Tone rule: we state goals as goals. "Leading" is our ambition, not a claim of status. No invented statistics, rankings, certifications, prices or partner names.
 
@@ -749,7 +749,7 @@ Open Graph image: logo on mint with the tagline. JSON-LD: Organization, LocalBus
 
 # PART 8. AMHARIC (translate everything from this English master)
 
-Style: warm, casual, everyday Amharic, as a friendly local business speaks to a customer. Short sentences. Direct, polite address. Common words over formal ones. Keep brand and technical terms (GODCUSBO, CES 70:2017, mg/kg). Every Amharic file is marked `TODO(client): native speaker review`.
+Style: warm, casual, everyday Amharic and Somali, as a friendly local business speaks to a customer. Short sentences. Direct, polite address. Common words over formal ones. Keep brand and technical terms (GODCUSBO, CES 70:2017, mg/kg). Every Amharic and Somali translation file is marked `TODO(client): native speaker review`.
 
 | English              | Amharic starting point         |
 | -------------------- | ------------------------------ |

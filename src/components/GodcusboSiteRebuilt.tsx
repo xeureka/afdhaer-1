@@ -68,7 +68,10 @@ const officeContacts = siteContent.officeContacts;
 function tr(value: string, locale: Locale) {
   return translate(locale, value);
 }
-function ContactLinks() {
+function localePrefix(locale: Locale) {
+  return locale === "am" ? "/am" : locale === "so" ? "/so" : "";
+}
+function ContactLinks({ locale = "en" }: { locale?: Locale }) {
   return (
     <div className="grid gap-4">
       <div className="flex flex-wrap gap-4 text-sm font-semibold text-green-900 dark:text-green-300">
@@ -84,7 +87,7 @@ function ContactLinks() {
           {email}
         </a>
       </div>
-      <SocialLinks />
+      <SocialLinks locale={locale} />
     </div>
   );
 }
@@ -118,7 +121,7 @@ function BackgroundSlider({
     </div>
   );
 }
-function ReturnToTop() {
+function ReturnToTop({ locale = "en" }: { locale?: Locale }) {
   const [visible, setVisible] = useState(false);
   useEffect(() => {
     const onScroll = () => setVisible(window.scrollY > 500);
@@ -131,30 +134,30 @@ function ReturnToTop() {
       type="button"
       onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
       className="fixed bottom-6 right-6 z-40 inline-flex h-11 w-11 items-center justify-center rounded-full border border-green-800 bg-white text-green-900 transition-colors hover:bg-green-800 hover:text-white dark:border-green-400 dark:bg-neutral-950 dark:text-green-300"
-      aria-label="Return to top"
+      aria-label={tr("Return to top", locale)}
     >
       <ArrowUp size={18} />
     </button>
   );
 }
-function SocialLinks() {
+function SocialLinks({ locale = "en" }: { locale?: Locale }) {
   return (
-    <div className="flex flex-wrap gap-4" aria-label="Contact and social links">
+    <div className="flex flex-wrap gap-4" aria-label={tr("Contact and social links", locale)}>
       <a href={phoneHref} aria-label={`Call ${phone}`}>
         <Phone size={19} />
       </a>
-      <a href={whatsapp} target="_blank" rel="noreferrer" aria-label="WhatsApp">
+      <a href={whatsapp} target="_blank" rel="noreferrer" aria-label={tr("WhatsApp", locale)}>
         <MessageCircle size={19} />
       </a>
-      <a href={`mailto:${email}`} aria-label="Email">
+      <a href={`mailto:${email}`} aria-label={tr("Email", locale)}>
         <Mail size={19} />
       </a>
-      <a href={facebook} target="_blank" rel="noreferrer" aria-label="Facebook">
+      <a href={facebook} target="_blank" rel="noreferrer" aria-label={tr("Facebook", locale)}>
         <Facebook size={19} />
       </a>
       <span
-        title="TikTok link not supplied by the cooperative"
-        aria-label="TikTok link not configured"
+        title={tr("TikTok link not supplied by the cooperative", locale)}
+        aria-label={tr("TikTok link not configured", locale)}
       >
         <Music2 size={19} />
       </span>
@@ -163,11 +166,9 @@ function SocialLinks() {
 }
 
 function Header({ locale, currentPath }: { locale: Locale; currentPath: string }) {
-  const path = locale === "am" ? "/am" : "";
+  const path = localePrefix(locale);
   const items = nav.map(([label, href]) => [tr(label, locale), href] as const);
-  const alternatePath = locale === "am"
-    ? currentPath === "/" ? "/" : currentPath
-    : `/am${currentPath === "/" ? "" : currentPath}`;
+  const localizedPath = (target: Locale) => `${localePrefix(target)}${currentPath === "/" ? "" : currentPath}` || "/";
   return (
     <header
       data-site-header
@@ -179,7 +180,7 @@ function Header({ locale, currentPath }: { locale: Locale; currentPath: string }
             src="/godcusbo/logo.png"
             width={44}
             height={44}
-            alt="GODCUSBO logo"
+            alt={tr("GODCUSBO logo", locale)}
             priority
           />
           <span className="hidden font-extrabold tracking-tight text-neutral-900 dark:text-white sm:block">
@@ -209,7 +210,7 @@ function Header({ locale, currentPath }: { locale: Locale; currentPath: string }
             href={whatsapp}
             target="_blank"
             rel="noreferrer"
-            aria-label="WhatsApp"
+            aria-label={tr("WhatsApp", locale)}
             className="button-polish rounded-md border border-green-200 p-2.5 text-green-800 dark:border-green-800 dark:text-green-300"
           >
             <MessageCircle size={18} />
@@ -218,7 +219,7 @@ function Header({ locale, currentPath }: { locale: Locale; currentPath: string }
             href={facebook}
             target="_blank"
             rel="noreferrer"
-            aria-label="Facebook"
+            aria-label={tr("Facebook", locale)}
             className="button-polish rounded-md border border-green-200 p-2.5 text-green-800 dark:border-green-800 dark:text-green-300"
           >
             <Facebook size={18} />
@@ -227,22 +228,18 @@ function Header({ locale, currentPath }: { locale: Locale; currentPath: string }
             className="inline-flex items-center rounded-md border border-neutral-200 p-0.5 text-xs font-bold dark:border-neutral-700"
             aria-label={tr("Language", locale)}
           >
-            <Link
-              href={locale === "en" ? currentPath : alternatePath}
-              aria-current={locale === "en" ? "true" : undefined}
-              className={`rounded px-2 py-1 transition-colors ${locale === "en" ? "bg-green-800 text-white" : "text-neutral-600 hover:text-green-800 dark:text-neutral-300 dark:hover:text-green-300"}`}
-            >
-              EN
-            </Link>
-            <Link
-              href={locale === "am" ? currentPath : alternatePath}
-              aria-current={locale === "am" ? "true" : undefined}
-              className={`rounded px-2 py-1 transition-colors ${locale === "am" ? "bg-green-800 text-white" : "text-neutral-600 hover:text-green-800 dark:text-neutral-300 dark:hover:text-green-300"}`}
-            >
-              አማ
-            </Link>
+            {([["en", "EN"], ["am", "አማርኛ"], ["so", "Soomaali"]] as const).map(([code, label]) => (
+              <Link
+                key={code}
+                href={localizedPath(code)}
+                aria-current={locale === code ? "true" : undefined}
+                className={`rounded px-2 py-1 transition-colors ${locale === code ? "bg-green-800 text-white" : "text-neutral-600 hover:text-green-800 dark:text-neutral-300 dark:hover:text-green-300"}`}
+              >
+                {label}
+              </Link>
+            ))}
           </div>
-          <ThemeToggle />
+          <ThemeToggle locale={locale} />
           <Link
             href={`${path}/quote`}
             className="button-polish hidden rounded-md bg-green-800 px-5 py-2.5 text-sm font-bold text-white hover:bg-green-900 sm:inline-flex"
@@ -256,8 +253,8 @@ function Header({ locale, currentPath }: { locale: Locale; currentPath: string }
   );
 }
 
-function Footer({ locale }: { locale: "en" | "am" }) {
-  const path = locale === "am" ? "/am" : "";
+function Footer({ locale }: { locale: Locale }) {
+  const path = localePrefix(locale);
   return (
     <footer className="border-t border-neutral-200 bg-neutral-950 px-6 py-16 text-white dark:border-neutral-800">
       <div className="mx-auto grid max-w-7xl gap-12 md:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
@@ -266,7 +263,7 @@ function Footer({ locale }: { locale: "en" | "am" }) {
             src="/godcusbo/logo.png"
             width={64}
             height={64}
-            alt="GODCUSBO logo"
+            alt={tr("GODCUSBO logo", locale)}
           />
           <p className="mt-5 max-w-sm text-sm leading-7 text-neutral-400">
             {tr("GODCUSBO is a member-owned salt production and trading cooperative from Godusbo, Somali Region, Ethiopia.", locale)}
@@ -301,7 +298,7 @@ function Footer({ locale }: { locale: "en" | "am" }) {
         </div>
         <div>
           <h2 className="mb-4 text-sm font-bold text-green-300">{tr("Contact", locale)}</h2>
-          <ContactLinks />
+          <ContactLinks locale={locale} />
           <p className="mt-5 text-sm leading-7 text-neutral-400">
             {secondPhone}
             <br />
@@ -312,7 +309,7 @@ function Footer({ locale }: { locale: "en" | "am" }) {
               href={whatsapp}
               target="_blank"
               rel="noreferrer"
-              aria-label="WhatsApp"
+              aria-label={tr("WhatsApp", locale)}
             >
               <MessageCircle />
             </a>
@@ -320,7 +317,7 @@ function Footer({ locale }: { locale: "en" | "am" }) {
               href={facebook}
               target="_blank"
               rel="noreferrer"
-              aria-label="Facebook"
+              aria-label={tr("Facebook", locale)}
             >
               <Facebook />
             </a>
@@ -335,8 +332,8 @@ function Footer({ locale }: { locale: "en" | "am" }) {
   );
 }
 
-function Hero({ locale }: { locale: "en" | "am" }) {
-  const path = locale === "am" ? "/am" : "";
+function Hero({ locale }: { locale: Locale }) {
+  const path = localePrefix(locale);
   return (
     <section className="border-b border-neutral-200 bg-[#f8fafc] px-6 pb-16 pt-36 dark:border-neutral-800 dark:bg-neutral-950 md:pb-24">
       <div className="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-[0.9fr_1.1fr]">
@@ -348,6 +345,12 @@ function Hero({ locale }: { locale: "en" | "am" }) {
           <h1 className="max-w-2xl text-5xl font-extrabold leading-[0.98] tracking-[-0.04em] text-neutral-950 dark:text-white md:text-7xl">
             {locale === "am" ? (
               "ጥራት ያለው ጨው ለጤናማ ሕይወት"
+            ) : locale === "so" ? (
+              <>
+                Cusbo ka timid <span className="text-green-800 dark:text-green-400">Godusbo.</span>
+                <br />
+                Loogu talagalay suuqyo ballaaran.
+              </>
             ) : (
               <>
                 Salt from{" "}
@@ -380,15 +383,16 @@ function Hero({ locale }: { locale: "en" | "am" }) {
             </Link>
           </div>
           <div className="mt-10 border-t border-neutral-200 pt-5 dark:border-neutral-800">
-            <ContactLinks />
+            <ContactLinks locale={locale} />
           </div>
         </div>
         <div className="min-w-0">
           <ImageReveal>
             <ImageSlider
               images={godcusboHomeImages}
-              alt="GODCUSBO salt production and people"
+              alt={tr("GODCUSBO salt production and people", locale)}
               compact
+              locale={locale}
             />
           </ImageReveal>
         </div>
@@ -512,8 +516,8 @@ function InquiryActions({ locale = "en" }: { locale?: Locale }) {
   );
 }
 
-function Home({ locale }: { locale: "en" | "am" }) {
-  const prefix = locale === "am" ? "/am" : "";
+function Home({ locale }: { locale: Locale }) {
+  const prefix = localePrefix(locale);
   return (
     <>
       <Hero locale={locale} />
@@ -599,8 +603,9 @@ function Home({ locale }: { locale: "en" | "am" }) {
           <ImageReveal>
             <ImageSlider
               images={rootProductionImages}
-              alt="GODCUSBO production and work"
+              alt={tr("GODCUSBO production and work", locale)}
               compact
+              locale={locale}
             />
           </ImageReveal>
           <ol className="divide-y divide-neutral-200 border-y border-neutral-200 dark:divide-neutral-800 dark:border-neutral-800">
@@ -689,6 +694,7 @@ function Home({ locale }: { locale: "en" | "am" }) {
               images={rootCommunityImages}
               alt={tr("GODCUSBO community and people", locale)}
               compact
+              locale={locale}
             />
           </ImageReveal>
           <div>
@@ -717,7 +723,7 @@ function Home({ locale }: { locale: "en" | "am" }) {
           </Link>
         </div>
         <div className="mt-10">
-          <GalleryGrid images={rootGalleryImages.slice(0, 12)} />
+          <GalleryGrid images={rootGalleryImages.slice(0, 12)} locale={locale} />
         </div>
       </Section>
     </>
@@ -978,8 +984,8 @@ function ContactForm({ quote = false, locale = "en" }: { quote?: boolean; locale
   );
 }
 
-function Inner({ path, locale }: { path: string; locale: "en" | "am" }) {
-  const prefix = locale === "am" ? "/am" : "";
+function Inner({ path, locale }: { path: string; locale: Locale }) {
+  const prefix = localePrefix(locale);
   if (path === "/products")
     return (
       <>
@@ -1059,8 +1065,9 @@ function Inner({ path, locale }: { path: string; locale: "en" | "am" }) {
         <Section locale={locale} title="Product photographs">
           <ImageSlider
             images={godcusboProductImages}
-            alt="GODCUSBO salt product"
+            alt={tr("GODCUSBO salt product", locale)}
             compact
+            locale={locale}
           />
         </Section>
         <Section locale={locale} title="Tell us what you need">
@@ -1075,7 +1082,7 @@ function Inner({ path, locale }: { path: string; locale: "en" | "am" }) {
         <p className="mb-10 max-w-2xl text-xl leading-9 text-neutral-700 dark:text-neutral-300">
           {tr("Our reserve, our people, our salt.", locale)}
         </p>
-        <GalleryGrid images={godcusboImages} />
+        <GalleryGrid images={godcusboImages} locale={locale} />
       </Section>
     );
   if (path === "/quote" || path === "/contact")
@@ -1180,8 +1187,9 @@ function Inner({ path, locale }: { path: string; locale: "en" | "am" }) {
                 ? godcusboAboutImages
                 : godcusboWorksImages
             }
-            alt="GODCUSBO work"
+            alt={tr("GODCUSBO work", locale)}
             compact
+            locale={locale}
           />
         </Section>
       )}
@@ -1209,7 +1217,7 @@ export default function GodcusboSiteRebuilt({
   locale = "en",
 }: {
   path?: string;
-  locale?: "en" | "am";
+  locale?: Locale;
 }) {
   return (
     <>
@@ -1221,7 +1229,7 @@ export default function GodcusboSiteRebuilt({
         </main>
       </PageTransition>
       <Footer locale={locale} />
-      <ReturnToTop />
+      <ReturnToTop locale={locale} />
       <StickyActionBar excluded={path === "/quote" || path === "/contact"} locale={locale} />
     </>
   );
