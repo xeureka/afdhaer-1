@@ -13,4 +13,3 @@
 | Product technical specs, packaging sizes and photographs | Product cards and product detail pages | Neutral pending wording and no product imagery | Approved specs, sizes and photographs |
 | Water project technical information and photographs | `WaterProject` component | Planned wording only; no project imagery | Approved scope, technical details and photographs |
 | Management board information | Leadership/governance content | Aggregate committees only; verification note shown | Official organizational documents and board details |
-
