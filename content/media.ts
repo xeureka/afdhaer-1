@@ -20,7 +20,6 @@ export const mediaAssets: MediaAsset[] = [
   { id: "works-3", src: "/godcusbo/gallery/works/photo_3_2026-12-02_12-41-09.jpg", type: "image", category: "production", alt: "GODCUSBO production work", roles: ["production.processing"], confidence: "needs-client-review" },
   { id: "about-40", src: "/godcusbo/gallery/about/photo_2026-12-02_12-41-40.jpg", type: "image", category: "about", alt: "GODCUSBO cooperative activity", roles: ["home.identity", "about.cooperative"], confidence: "needs-client-review" },
   { id: "about-43", src: "/godcusbo/gallery/about/photo_2026-12-02_12-41-43.jpg", type: "image", category: "about", alt: "GODCUSBO people and activities", roles: ["about.cooperative", "community"], confidence: "needs-client-review" },
-  { id: "team-siyad", src: "/godcusbo/gallery/team/siyad.jpg", type: "image", category: "leadership", alt: "GODCUSBO leadership portrait", roles: ["leadership.portraits"], confidence: "needs-client-review" },
 ];
 
 export const mediaFor = (role: string) => mediaAssets.filter((asset) => asset.roles.includes(role));

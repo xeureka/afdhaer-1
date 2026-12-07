@@ -5,15 +5,17 @@ import Link from "next/link";
 import {
   ArrowUp,
   ArrowUpRight,
-  Check,
-  Facebook,
+  Construction,
+  Droplets,
+  HeartPulse,
+  Landmark,
   Mail,
   MapPin,
   MessageCircle,
-  Music2,
   Phone,
+  School,
+  Zap,
 } from "lucide-react";
-import NetworkSlider from "@/components/NetworkSlider";
 import StatCounter from "@/components/StatCounter";
 import ImageSlider from "@/components/ImageSlider";
 import GalleryGrid from "@/components/GalleryGrid";
@@ -25,24 +27,21 @@ import { ImageReveal, Reveal } from "@/components/motion/Reveal";
 import PageTransition from "@/components/motion/PageTransition";
 import {
   rootAboutImages as godcusboAboutImages,
-  rootCommunityImages,
   rootGalleryImages,
   rootGalleryImages as godcusboImages,
-  rootHomeImages as godcusboHomeImages,
-  rootProductImages as godcusboProductImages,
   rootProductionImages,
   rootProductionImages as godcusboWorksImages,
 } from "@/lib/root-media";
 import { useEffect, useState } from "react";
 import { translate, type Locale } from "@/lib/i18n";
-import { siteContent } from "../../content/site";
+import { confirmedFacts } from "@/data/confirmed-facts";
+import { contactConfig } from "@/data/contact-config";
 
-const phone = "0915332081";
-const phoneHref = "tel:+251915332081";
-const secondPhone = "+251 93 500 0008";
-const whatsapp = "https://wa.me/251915332081";
-const email = "afdherswalaalaha@gmail.com";
-const facebook = "https://web.facebook.com/profile.php?id=61596851503709";
+const phone = contactConfig.primaryPhone;
+const phoneHref = `tel:${phone.replace(/^0/, "+251")}`;
+const secondPhone = contactConfig.secondaryPhone;
+const whatsapp = contactConfig.whatsapp;
+const email = contactConfig.email;
 const nav = [
   ["About", "/about"],
   ["Products", "/products"],
@@ -52,21 +51,11 @@ const nav = [
   ["Gallery", "/gallery"],
   ["Contact", "/contact"],
 ] as const;
-const branches = [
-  "Godusbo",
-  "Jigjiga",
-  "Godey",
-  "Harar",
-  "Dire Dawa",
-  "Negele Borana",
-  "Adama",
-  "Addis Ababa",
-  "Bale Robe",
-  "Gindhir",
-];
-const officeContacts = siteContent.officeContacts;
 function tr(value: string, locale: Locale) {
   return translate(locale, value);
+}
+function formatNumber(value: number) {
+  return value.toLocaleString("en-US");
 }
 function localePrefix(locale: Locale) {
   return locale === "am" ? "/am" : locale === "so" ? "/so" : "";
@@ -152,15 +141,6 @@ function SocialLinks({ locale = "en" }: { locale?: Locale }) {
       <a href={`mailto:${email}`} aria-label={tr("Email", locale)}>
         <Mail size={19} />
       </a>
-      <a href={facebook} target="_blank" rel="noreferrer" aria-label={tr("Facebook", locale)}>
-        <Facebook size={19} />
-      </a>
-      <span
-        title={tr("TikTok link not supplied by the cooperative", locale)}
-        aria-label={tr("TikTok link not configured", locale)}
-      >
-        <Music2 size={19} />
-      </span>
     </div>
   );
 }
@@ -214,15 +194,6 @@ function Header({ locale, currentPath }: { locale: Locale; currentPath: string }
             className="button-polish rounded-md border border-green-200 p-2.5 text-green-800 dark:border-green-800 dark:text-green-300"
           >
             <MessageCircle size={18} />
-          </a>
-          <a
-            href={facebook}
-            target="_blank"
-            rel="noreferrer"
-            aria-label={tr("Facebook", locale)}
-            className="button-polish rounded-md border border-green-200 p-2.5 text-green-800 dark:border-green-800 dark:text-green-300"
-          >
-            <Facebook size={18} />
           </a>
           <div
             className="inline-flex items-center rounded-md border border-neutral-200 p-0.5 text-xs font-bold dark:border-neutral-700"
@@ -299,11 +270,7 @@ function Footer({ locale }: { locale: Locale }) {
         <div>
           <h2 className="mb-4 text-sm font-bold text-green-300">{tr("Contact", locale)}</h2>
           <ContactLinks locale={locale} />
-          <p className="mt-5 text-sm leading-7 text-neutral-400">
-            {secondPhone}
-            <br />
-            Godusbo town, Hargele District, Afdher Zone, Somali Region, Ethiopia
-          </p>
+          <p className="mt-5 text-sm leading-7 text-neutral-400">{secondPhone}</p>
           <div className="mt-5 flex gap-4">
             <a
               href={whatsapp}
@@ -312,14 +279,6 @@ function Footer({ locale }: { locale: Locale }) {
               aria-label={tr("WhatsApp", locale)}
             >
               <MessageCircle />
-            </a>
-            <a
-              href={facebook}
-              target="_blank"
-              rel="noreferrer"
-              aria-label={tr("Facebook", locale)}
-            >
-              <Facebook />
             </a>
           </div>
         </div>
@@ -340,7 +299,7 @@ function Hero({ locale }: { locale: Locale }) {
         <div>
           <p className="mb-5 flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-green-700 dark:text-green-300">
             <MapPin size={14} />
-            {tr("Godusbo · Somali Region · Ethiopia", locale)}
+            {tr("God-Cusbo · Hargelle District · Afdher Zone · Somali Region · Ethiopia", locale)}
           </p>
           <h1 className="max-w-2xl text-5xl font-extrabold leading-[0.98] tracking-[-0.04em] text-neutral-950 dark:text-white md:text-7xl">
             {locale === "am" ? (
@@ -363,9 +322,7 @@ function Hero({ locale }: { locale: Locale }) {
             )}
           </h1>
           <p className="mt-7 max-w-xl text-lg leading-8 text-neutral-600 dark:text-neutral-300">
-            {locale === "am"
-              ? "GODCUSBO ከጎዱስቦ የሚመጣ ጨው አምራችና ንግድ የህ/ስ/ማህበር ነው።"
-              : tr("GODCUSBO produces iodized edible salt, industrial salt and livestock salt from the natural reserve at Godusbo, Ethiopia.", locale)}
+            {tr("GODCUSBO operates in the God-Cusbo salt production area and has its main production and dispatch centre in Hargelle District, Afdher Zone, Somali Region, Ethiopia.", locale)}
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link
@@ -389,7 +346,7 @@ function Hero({ locale }: { locale: Locale }) {
         <div className="min-w-0">
           <ImageReveal>
             <ImageSlider
-              images={godcusboHomeImages}
+              images={[...rootProductionImages, ...godcusboAboutImages]}
               alt={tr("GODCUSBO salt production and people", locale)}
               compact
               locale={locale}
@@ -444,45 +401,24 @@ function Section({
   );
 }
 function Products({ prefix = "", locale = "en" }: { prefix?: string; locale?: Locale }) {
-  const products: [string, string, string, StaticImageData][] = [
-    [
-      "Iodized edible salt",
-      "Edible salt must be iodized in accordance with Ethiopian Standard CES 70:2017. Iodine content must meet the specified limits at production, and packaging must clearly display the required labeling information.",
-      "/products/edible-salt",
-      godcusboProductImages[0],
-    ],
-    [
-      "Industrial salt",
-      "For manufacturers and processing industries. Specifications available on request.",
-      "/products/industrial-salt",
-      godcusboProductImages[1] ?? godcusboProductImages[0],
-    ],
-    [
-      "Livestock salt",
-      "For herders, farms and feed suppliers. Packaging and guidance available on request.",
-      "/products/livestock-salt",
-      godcusboProductImages[2] ?? godcusboProductImages[0],
-    ],
-  ];
+  const products = confirmedFacts.products.map((name, index) => [
+    name,
+    ["/products/edible-salt", "/products/industrial-salt", "/products/livestock-salt"][index],
+  ] as const);
   return (
     <div className="grid gap-10 lg:grid-cols-3">
-      {products.map(([name, description, href, image]: [string, string, string, StaticImageData]) => (
+      {products.map(([name, href]) => (
         <article
           key={href}
           className="border-t-2 border-green-800 pt-5 dark:border-green-400"
         >
-          <div className="relative mb-6 aspect-[4/3] overflow-hidden bg-green-50 dark:bg-neutral-900">
-            <Image
-              src={image}
-              alt={name}
-              fill
-              sizes="(max-width: 1024px) 100vw, 33vw"
-              className="object-cover"
-            />
+          {/* PENDING:product-photographs */}
+          <div className="relative mb-6 flex aspect-[4/3] items-center justify-center overflow-hidden border border-neutral-200 bg-green-50 px-6 text-center text-sm text-neutral-600 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-300">
+            {tr("Product photographs pending client approval", locale)}
           </div>
           <h3 className="text-2xl font-bold">{tr(name, locale)}</h3>
           <p className="mt-3 leading-7 text-neutral-600 dark:text-neutral-300">
-            {tr(description, locale)}
+            {tr("Product information and specifications are pending client confirmation.", locale)}
           </p>
           <Link
             href={`${prefix}${href}`}
@@ -493,6 +429,54 @@ function Products({ prefix = "", locale = "en" }: { prefix?: string; locale?: Lo
         </article>
       ))}
     </div>
+  );
+}
+
+function HistoryBlock({ locale }: { locale: Locale }) {
+  const { history, membership, employment } = confirmedFacts;
+  return (
+    <Section locale={locale} eyebrow="Our history" title="A cooperative with a documented history">
+      <ol className="grid gap-6 md:grid-cols-3">
+        <li className="border-t-2 border-green-800 pt-5 dark:border-green-400">
+          <h3 className="text-xl font-bold">{tr("Established", locale)}</h3>
+          <p className="mt-3 leading-8 text-neutral-600 dark:text-neutral-300">
+            {history.originalEstablishmentDateEC} {tr("with", locale)} {formatNumber(history.originalFoundingMembers)} {tr("founding members and initial capital of", locale)} ETB {formatNumber(history.initialCapitalETB)}.
+          </p>
+        </li>
+        <li className="border-t-2 border-green-800 pt-5 dark:border-green-400">
+          <h3 className="text-xl font-bold">{tr("Officially restructured", locale)}</h3>
+          <p className="mt-3 leading-8 text-neutral-600 dark:text-neutral-300">
+            {history.officialRestructuringDateEC}.
+          </p>
+        </li>
+        <li className="border-t-2 border-green-800 pt-5 dark:border-green-400">
+          <h3 className="text-xl font-bold">{tr("Today", locale)}</h3>
+          <p className="mt-3 leading-8 text-neutral-600 dark:text-neutral-300">
+            {formatNumber(membership.total)} {tr("members and", locale)} {formatNumber(employment.total)} {tr("employment opportunities", locale)}.
+          </p>
+        </li>
+      </ol>
+    </Section>
+  );
+}
+
+function CommunityDevelopment({ locale }: { locale: Locale }) {
+  // PENDING:community-project-details
+  const icons = [Zap, Droplets, School, HeartPulse, Construction, Landmark];
+  return (
+    <Section locale={locale} eyebrow="Community development" title="Community development contributions">
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {confirmedFacts.communityContributions.map((item, index) => {
+          const Icon = icons[index];
+          return (
+            <div key={item} className="flex items-center gap-4 border-t-2 border-green-800 pt-5 dark:border-green-400">
+              <Icon aria-hidden="true" className="shrink-0 text-green-800 dark:text-green-300" size={22} />
+              <span className="font-semibold">{tr(item, locale)}</span>
+            </div>
+          );
+        })}
+      </div>
+    </Section>
   );
 }
 function InquiryActions({ locale = "en" }: { locale?: Locale }) {
@@ -521,16 +505,15 @@ function Home({ locale }: { locale: Locale }) {
   return (
     <>
       <Hero locale={locale} />
-      <NetworkSlider locale={locale} />
       <Section
         locale={locale}
         eyebrow="The cooperative"
-        title="Salt production rooted in Godusbo"
+        title="Salt production rooted in God-Cusbo"
       >
         <div className="grid items-start gap-12 lg:grid-cols-[1fr_0.8fr]">
           <div>
             <p className="max-w-2xl text-xl leading-9 text-neutral-700 dark:text-neutral-300">
-              {tr("GODCUSBO is the trading name of Afdher Walaalaha Salt Production and General Trading Limited Liability Cooperative. Established in 2005 E.C., we turn a natural salt reserve into purified, packed and iodized salt for homes, industry and livestock.", locale)}
+              {tr("GODCUSBO is the trading name of Afdher Walaalaha Salt Production and General Trading Limited Liability Cooperative. The cooperative operates in the God-Cusbo salt production area.", locale)}
             </p>
             <Link
               href={`${prefix}/about`}
@@ -542,51 +525,24 @@ function Home({ locale }: { locale: Locale }) {
           <dl className="grid grid-cols-2 gap-x-8 gap-y-7 border-l border-green-800 pl-6 dark:border-green-400">
             <div>
               <dt className="text-sm text-neutral-500">{tr("Established", locale)}</dt>
-              <dd className="mt-1 text-xl font-bold">2005 E.C.</dd>
+              <dd className="mt-1 text-xl font-bold">{confirmedFacts.history.originalEstablishmentDateEC}</dd>
             </div>
             <div>
               <dt className="text-sm text-neutral-500">{tr("Members", locale)}</dt>
-              <dd className="mt-1 text-xl font-bold">4,295</dd>
+              <dd className="mt-1 text-xl font-bold">{formatNumber(confirmedFacts.membership.total)}</dd>
             </div>
             <div>
-              <dt className="text-sm text-neutral-500">{tr("Branch offices", locale)}</dt>
-              <dd className="mt-1 text-xl font-bold">3</dd>
+              <dt className="text-sm text-neutral-500">{tr("Founding members", locale)}</dt>
+              <dd className="mt-1 text-xl font-bold">{formatNumber(confirmedFacts.history.originalFoundingMembers)}</dd>
             </div>
             <div>
-              <dt className="text-sm text-neutral-500">{tr("Head office", locale)}</dt>
-              <dd className="mt-1 text-xl font-bold">Godusbo</dd>
+              <dt className="text-sm text-neutral-500">{tr("Initial capital", locale)}</dt>
+              <dd className="mt-1 text-xl font-bold">ETB {formatNumber(confirmedFacts.history.initialCapitalETB)}</dd>
             </div>
           </dl>
         </div>
-        <div className="mt-10 overflow-x-auto border-y border-neutral-200 dark:border-neutral-800">
-          <table className="w-full min-w-[28rem] text-left text-sm">
-            <caption className="sr-only">{tr("Office contacts", locale)}</caption>
-            <thead className="border-b border-neutral-200 text-xs uppercase tracking-[0.08em] text-neutral-500 dark:border-neutral-800">
-              <tr>
-                <th className="px-4 py-3 font-semibold">{tr("Office", locale)}</th>
-                <th className="px-4 py-3 font-semibold">{tr("Contact number", locale)}</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-neutral-200 dark:divide-neutral-800">
-              {officeContacts.map(({ office, phone: officePhone }) => (
-                <tr key={office}>
-                  <th scope="row" className="px-4 py-4 font-semibold text-neutral-900 dark:text-white">
-                    {office}
-                  </th>
-                  <td className="px-4 py-4">
-                    <a
-                      className="select-text text-green-800 underline-offset-4 hover:underline dark:text-green-300"
-                      href={`tel:${officePhone.replace(/^0/, "+251")}`}
-                    >
-                      {officePhone}
-                    </a>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
       </Section>
+      <HistoryBlock locale={locale} />
       <Section
         locale={locale}
         eyebrow="Our products"
@@ -596,8 +552,8 @@ function Home({ locale }: { locale: Locale }) {
       </Section>
       <Section
         locale={locale}
-        eyebrow="From reserve to customer"
-        title="A clear production story"
+        eyebrow="Production and dispatch"
+        title="Production and dispatch centre"
       >
         <div className="grid items-center gap-12 lg:grid-cols-[1.1fr_0.9fr]">
           <ImageReveal>
@@ -610,18 +566,9 @@ function Home({ locale }: { locale: Locale }) {
           </ImageReveal>
           <ol className="divide-y divide-neutral-200 border-y border-neutral-200 dark:divide-neutral-800 dark:border-neutral-800">
             {[
-              [
-                "01",
-                "The reserve",
-                "Natural salt at Godusbo, our home and head office.",
-              ],
-              ["02", "Purification", "Salt is purified before packing."],
-              ["03", "Iodization", "Edible salt is iodized to 20–40 mg/kg."],
-              [
-                "04",
-                "Packing and delivery",
-                "Packs are prepared in practical quantities and delivered through our network.",
-              ],
+              ["01", "Production area", "The cooperative operates in the God-Cusbo salt production area."],
+              ["02", "Main centre", "The main production and dispatch centre is in God-Cusbo, Hargelle District, Afdher Zone, Somali Region, Ethiopia."],
+              ["03", "Current information", "Production capacity, facilities, equipment and storage information are pending client confirmation."],
             ].map(([number, title, copy]) => (
               <li key={number} className="grid grid-cols-[48px_1fr] gap-4 py-5">
                 <span className="font-mono text-sm text-green-800 dark:text-green-300">
@@ -639,34 +586,35 @@ function Home({ locale }: { locale: Locale }) {
         </div>
       </Section>
       <section className="border-b border-neutral-200 bg-green-100 px-6 py-14 dark:border-neutral-800 dark:bg-green-950">
-        <div className="mx-auto grid max-w-7xl grid-cols-2 gap-8 md:grid-cols-5">
-          <StatCounter value={4295} label={tr("Members", locale)} />
-          <StatCounter value={315} label={tr("Permanent staff", locale)} />
-          <StatCounter value={750} label={tr("Seasonal workers", locale)} />
-          <StatCounter value={15000} label={tr("Families benefiting", locale)} />
-          <div className="border-l border-green-800 pl-5 dark:border-green-400">
-            <div className="text-2xl font-extrabold text-green-950 dark:text-white">
-              CES 70:2017
-            </div>
-            <p className="mt-2 text-sm text-green-900 dark:text-green-200">
-              {tr("Standard printed on packs", locale)}
-            </p>
-          </div>
+        <div className="mx-auto grid max-w-7xl grid-cols-2 gap-8 md:grid-cols-4">
+          <StatCounter value={confirmedFacts.membership.total} label={tr("Members", locale)} />
+          <StatCounter value={confirmedFacts.history.originalFoundingMembers} label={tr("Founding members", locale)} />
+          <StatCounter value={confirmedFacts.employment.total} label={tr("Employment opportunities", locale)} />
+          <StatCounter value={confirmedFacts.history.initialCapitalETB} label={tr("Initial capital (ETB)", locale)} />
+          <StatCounter value={confirmedFacts.membership.male} label={tr("Male members", locale)} />
+          <StatCounter value={confirmedFacts.membership.female} label={tr("Female members", locale)} />
+          <StatCounter value={confirmedFacts.employment.permanent} label={tr("Permanent employees", locale)} />
+          <StatCounter value={confirmedFacts.employment.nonPermanent} label={tr("Non-permanent employees", locale)} />
         </div>
       </section>
       <Section
         locale={locale}
-        eyebrow="Markets"
-        title="A domestic network with wider ambitions"
+        eyebrow="Membership"
+        title="Members and employment opportunities"
       >
         <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr]">
           <p className="max-w-xl text-xl leading-9 text-neutral-700 dark:text-neutral-300">
-            {tr("We serve customers through our head office and branch network across Ethiopia. Expansion across Africa and international markets is a long-term goal as capacity, partnerships and logistics grow.", locale)}
+            {tr("The cooperative has confirmed membership and employment figures. Gender percentages are calculated from the confirmed member counts.", locale)}
           </p>
-          <div className="grid grid-cols-2 gap-x-8 gap-y-4 border-t border-neutral-200 pt-5 text-lg font-semibold dark:border-neutral-800">
-            {branches.map((branch) => (
-              <span key={branch}>{branch}</span>
-            ))}
+          <div className="border-t border-neutral-200 pt-5 dark:border-neutral-800">
+            <div className="flex h-4 overflow-hidden rounded-full border border-green-900" aria-label={tr("Membership gender breakdown", locale)}>
+              <div className="bg-green-800" style={{ width: `${(confirmedFacts.membership.male / confirmedFacts.membership.total) * 100}%` }} />
+              <div className="bg-green-300" style={{ width: `${(confirmedFacts.membership.female / confirmedFacts.membership.total) * 100}%` }} />
+            </div>
+            <div className="mt-5 grid grid-cols-2 gap-6 text-sm">
+              <p>{tr("Male members", locale)}: <strong>{formatNumber(confirmedFacts.membership.male)}</strong></p>
+              <p>{tr("Female members", locale)}: <strong>{formatNumber(confirmedFacts.membership.female)}</strong></p>
+            </div>
           </div>
         </div>
       </Section>
@@ -678,38 +626,12 @@ function Home({ locale }: { locale: Locale }) {
       >
         <div className="grid gap-10 lg:grid-cols-[1fr_auto] lg:items-end">
           <p className="max-w-2xl text-xl leading-9 text-green-50">
-            {tr("Buy salt, discuss distribution, explore investment or talk with us about a partnership. Our team can continue the conversation by email or WhatsApp.", locale)}
+            {tr("We welcome product, trade, investment and partnership inquiries. Confirmed business information will be shared directly after inquiry.", locale)}
           </p>
           <InquiryActions locale={locale} />
         </div>
       </Section>
-      <Section
-        locale={locale}
-        eyebrow="Community"
-        title="Growing with the communities around us"
-      >
-        <div className="grid items-start gap-10 lg:grid-cols-2">
-          <ImageReveal>
-            <ImageSlider
-              images={rootCommunityImages}
-              alt={tr("GODCUSBO community and people", locale)}
-              compact
-              locale={locale}
-            />
-          </ImageReveal>
-          <div>
-            <p className="text-xl leading-9 text-neutral-700 dark:text-neutral-300">
-              {tr("GODCUSBO has supported a bridge, additional classrooms, clean drinking water, dry-season water access and families in need.", locale)}
-            </p>
-            <Link
-              href={`${prefix}/community`}
-              className="mt-8 inline-flex items-center gap-2 font-bold text-green-800 dark:text-green-300"
-            >
-              {tr("Community impact", locale)} <ArrowUpRight size={17} />
-            </Link>
-          </div>
-        </div>
-      </Section>
+      <CommunityDevelopment locale={locale} />
       <Section locale={locale} title="GODCUSBO in pictures">
         <div className="flex items-end justify-between gap-5">
           <p className="max-w-xl text-lg text-neutral-600 dark:text-neutral-300">
@@ -736,129 +658,56 @@ const pageData: Record<
 > = {
   "/about": {
     title: "About GODCUSBO",
-    intro:
-      "A member-owned salt production and trading cooperative from Godusbo in Ethiopia's Somali Region.",
+    intro: "A member-owned cooperative operating in the God-Cusbo salt production area.",
     sections: [
-      [
-        "Our story",
-        "Small salt-producing and marketing cooperatives around Godusbo joined together in 2005 E.C. to improve production, create jobs and share benefits with members.",
-      ],
-      [
-        "Our mission",
-        "We produce reliable food salt, market domestically and internationally, create opportunities, develop production methods, build trust and pursue sustainable salt production.",
-      ],
-      [
-        "Our vision",
-        "To become a leading salt production and trading company in Ethiopia, and to expand across Africa and international markets.",
-      ],
+      ["Our profile", "GODCUSBO is the trading name of Afdher Walaalaha Salt Production and General Trading Limited Liability Cooperative."],
+      ["Production area", "The cooperative operates in the God-Cusbo salt production area."],
+      ["Location", "The main production and dispatch centre is in God-Cusbo, Hargelle District, Afdher Zone, Somali Region, Ethiopia."],
     ],
   },
   "/production": {
-    title: "Production, capacity and infrastructure",
-    intro:
-      "Everything starts at the Godusbo reserve and ends in a clean, labelled pack.",
+    title: "Production and infrastructure",
+    intro: "The cooperative operates in the God-Cusbo salt production area.",
+    // PENDING:production-capacity-and-technical-specifications
     sections: [
-      [
-        "The process",
-        "Extraction, purification, iodization for edible salt, packaging and delivery through our branch network.",
-      ],
-      [
-        "Quality information",
-        "Edible salt must be iodized in accordance with Ethiopian Standard CES 70:2017. Iodine content must meet the specified limits: 20–40 mg/kg for iodized common salt at production, and 30–40 mg/kg for table salt at production. Packaging must clearly display the production date, expiry date, batch number, iodine content, and other required labeling information.",
-      ],
-      [
-        "Built to grow",
-        "We continue developing machines, equipment and techniques so we can produce more salt at higher purity. Capacity and equipment details are available on request.",
-      ],
+      ["Main production and dispatch centre", "God-Cusbo, Hargelle District, Afdher Zone, Somali Region, Ethiopia."],
+      ["Production information", "The cooperative's production capacity, factory facilities, equipment and storage capacity are pending client confirmation."],
+      ["Technical information", "Technical specifications and approved infrastructure photographs are pending."],
     ],
   },
   "/markets": {
     title: "Market opportunities",
-    intro:
-      "Salt is a daily necessity for homes, industry and livestock, and our ambition is to serve all three in more places.",
+    intro: "We welcome opportunity-oriented trade inquiries while market information is being confirmed.",
+    // PENDING:market-information
     sections: [
-      [
-        "Ethiopia",
-        "Our home market. The branch network helps us reach customers in different parts of the country.",
-      ],
-      [
-        "Africa",
-        "Our long-term plan is to expand across Africa as capacity, partnerships and logistics grow.",
-      ],
-      [
-        "International",
-        "We welcome industrial buyers, importers and distributors who need a reliable source of pure salt.",
-      ],
+      ["Trade inquiries", "We welcome buyers and distribution inquiries. Current markets and routes are pending client confirmation."],
+      ["Product inquiries", "Use the inquiry form to tell the cooperative what you need."],
     ],
   },
   "/export": {
     title: "Export and distribution",
-    intro:
-      "International buyers, distributors and importers are welcome to tell us what they need.",
+    intro: "We welcome export and distribution inquiries while documentation and logistics are being confirmed.",
+    // PENDING:export-documentation-and-logistics
     sections: [
-      [
-        "What we supply",
-        "Retail packs, bulk bags and other quantities on request.",
-      ],
-      [
-        "How it works",
-        "Send an inquiry, receive a quote, confirm your order, then we pack and prepare it for transport.",
-      ],
-      [
-        "Information available on request",
-        "Export documentation, minimum orders, ports, routes and Incoterms require confirmation from the cooperative.",
-      ],
+      ["Export inquiries", "Tell us about your intended market, product and delivery needs."],
+      ["Pending details", "Export documentation, routes, ports, minimum orders and Incoterms require client confirmation."],
     ],
   },
   "/invest": {
     title: "Investment opportunities",
-    intro:
-      "Invest in the future of GODCUSBO salt production. We welcome investors, development partners and international companies interested in sustainable growth in Afdher Zone, Somali Region, Ethiopia.",
+    intro: "We welcome investment inquiries about future development in the God-Cusbo salt production area.",
     sections: [
-      [
-        "Salt production expansion",
-        "We are seeking investment to increase salt production capacity, improve efficiency and introduce modern technologies.",
-      ],
-      [
-        "Water supply and solar infrastructure",
-        "Investment can support solar-powered water pumping systems, water canals, protected pipelines and reliable water access for salt production communities.",
-      ],
-      [
-        "Modern salt processing factory",
-        "We welcome investors interested in a modern factory for washing, refining, iodization, packaging and quality control.",
-      ],
-      [
-        "Transportation and logistics",
-        "Investment opportunities include heavy-duty salt transport trucks, improved road infrastructure and modern logistics and distribution systems.",
-      ],
-      [
-        "Partnership opportunities",
-        "GODCUSBO is open to public-private partnerships, joint investment agreements, equipment financing, technical cooperation and development partnerships.",
-      ],
-      [
-        "Why invest in GODCUSBO",
-        "A natural salt reserve, opportunities to serve domestic and regional markets, potential employment creation and long-term business partnerships.",
-      ],
-      [
-        "Who we welcome",
-        "Investors, international companies, financial institutions and development organizations interested in working with GODCUSBO.",
-      ],
+      ["Future development", "Investment information and expansion plans are pending client confirmation."],
+      ["Opportunity inquiries", "We welcome investors and development-focused inquiries about the cooperative's future."],
     ],
   },
   "/partnerships": {
     title: "Business partnerships",
-    intro:
-      "We welcome companies interested in cooperation, distribution, technology and joint ventures.",
+    intro: "We welcome partnership inquiries while existing partners and arrangements remain pending confirmation.",
+    // PENDING:business-partners
     sections: [
-      ["Distribution", "Bring GODCUSBO salt to your customers."],
-      [
-        "Technology",
-        "Help us modernize production, purification, packing and logistics.",
-      ],
-      [
-        "Joint ventures and buyers",
-        "Build new products and markets together, or source salt for industrial and retail use.",
-      ],
+      ["Partnership inquiries", "Tell us about a potential distribution, investment or technical cooperation opportunity."],
+      ["Pending confirmation", "Business partners, agreements and current market relationships are not published until verified."],
     ],
   },
   "/governance": {
@@ -867,66 +716,35 @@ const pageData: Record<
       "GODCUSBO belongs to its members. Here is how the cooperative stays accountable.",
     sections: [
       [
-        "General assembly every six months",
-        "Assemblies review income and expenditure, profits and losses, performance, member benefits and management accountability.",
+        "Committee structure",
+        "The cooperative has a confirmed committee structure.",
       ],
       [
-        "Leadership elections every three years",
-        "Shareholders elect their leaders democratically for a three-year term.",
-      ],
-      [
-        "Member participation",
-        "Shareholders follow activities, review reports and take part in important decisions. Reports are published after each assembly when available.",
+        "Verification note",
+        "The composition follows the cooperative's official structure and will be published after verification against official organizational documents.",
       ],
     ],
   },
   "/community": {
     title: "Community impact",
-    intro: "A cooperative is only as strong as its community.",
+    intro: "The cooperative has confirmed the following community development contribution areas.",
     sections: [
-      [
-        "Public services",
-        "A bridge, five extra classrooms, clean drinking water, dry-season water access and financial support for families in need.",
-      ],
-      [
-        "Jobs and livelihoods",
-        "315 permanent professionals and 750 seasonal workers, with about 15,000 families benefiting indirectly. These figures require client confirmation where noted in the content record.",
-      ],
-      [
-        "More to document",
-        "Additional photographs and supporting project information will be added when supplied by the cooperative.",
-      ],
+      ["Community development", "Electricity, clean water projects, schools, healthcare facilities, bridges and religious institutions."],
+      ["Project details", "Named projects, dates, photographs and beneficiary information are pending client confirmation."],
     ],
   },
   "/leadership": {
-    title: "Our leadership team",
-    intro:
-      "The people who guide GODCUSBO, represent its members and serve its customers.",
+    title: "Management and committees",
+    intro: "Committee structure is shown only at the confirmed aggregate level.",
     sections: [
-      [
-        "Siyad Bashir Muhumed",
-        "General Representative, Jigjiga Office. He leads customer relations, market opportunities, orders, transportation and business partnerships.",
-      ],
-      [
-        "Committee structure",
-        "Steering/Meeting Committee, Accounting Committee, Auditing and Follow-up Committee, and Cooperative Board. Committee sizes and names require confirmation.",
-      ],
-      [
-        "Leadership archive",
-        "Additional names, portraits, bios and approved contact details will be published after confirmation.",
-      ],
+      ["Committee structure", "The confirmed aggregate committee structure is shown below."],
+      ["Verification note", "The composition follows the cooperative's official structure and will be published after verification against official organizational documents."],
     ],
   },
   "/centers": {
-    title: "Centers and branches",
-    intro:
-      "One production center and a network of branch and agency offices bring our salt to customers.",
-    sections: branches.map((branch) => [
-      branch,
-      branch === "Godusbo"
-        ? "Head office and production center in Hargele District, Afdher Zone, Somali Region."
-        : "Facilitates delivery of our salt to customers. Address and phone details are available on request.",
-    ]),
+    title: "Production centre",
+    intro: "The confirmed production and dispatch centre is in God-Cusbo.",
+    sections: [["Location", "God-Cusbo, Hargelle District, Afdher Zone, Somali Region, Ethiopia."], ["Pending details", "Additional office addresses, branch information and map details are pending client confirmation."]],
   },
 };
 
@@ -984,6 +802,37 @@ function ContactForm({ quote = false, locale = "en" }: { quote?: boolean; locale
   );
 }
 
+function WaterProject({ locale }: { locale: Locale }) {
+  return (
+    <Section locale={locale} dark title="Planned water development project">
+      {/* PENDING:water-project-technical-details */}
+      <p className="max-w-3xl text-xl leading-9 text-green-50">
+        {tr("The cooperative is planning to improve water infrastructure in the salt production area through a modern solar-powered water supply system. The proposed project includes approximately", locale)} {formatNumber(confirmedFacts.waterProject.approxDistributionChannels)} {tr("water distribution channels to provide reliable water access to production areas.", locale)}
+      </p>
+    </Section>
+  );
+}
+
+function CommitteeStructure({ locale }: { locale: Locale }) {
+  // PENDING:leadership-details
+  return (
+    <Section locale={locale} eyebrow="Management and committees" title="Confirmed committee structure">
+      <div className="grid gap-6 md:grid-cols-2">
+        <div className="border-t-2 border-green-800 pt-5 dark:border-green-400">
+          <h3 className="text-2xl font-bold">{formatNumber(confirmedFacts.committees.permanent)} {tr("permanent committees", locale)}</h3>
+        </div>
+        <div className="border-t-2 border-green-800 pt-5 dark:border-green-400">
+          <h3 className="text-2xl font-bold">{formatNumber(confirmedFacts.committees.nonPermanent)} {tr("non-permanent committees", locale)}</h3>
+        </div>
+      </div>
+      {/* PENDING:management-structure */}
+      <p className="mt-8 max-w-3xl leading-8 text-neutral-600 dark:text-neutral-300">
+        {tr("The composition follows the cooperative's official structure and will be published after verification against official organizational documents.", locale)}
+      </p>
+    </Section>
+  );
+}
+
 function Inner({ path, locale }: { path: string; locale: Locale }) {
   const prefix = localePrefix(locale);
   if (path === "/products")
@@ -991,8 +840,7 @@ function Inner({ path, locale }: { path: string; locale: Locale }) {
       <>
         <Section locale={locale} eyebrow="Products" title="Our salt products">
           <p className="mb-12 max-w-2xl text-xl leading-9 text-neutral-700 dark:text-neutral-300">
-            Edible, industrial and livestock salt from the Godusbo reserve,
-            purified and packed in the quantities you need.
+            {tr("GODCUSBO offers exactly three confirmed product categories: Edible/Table Salt, Industrial Salt and Livestock Salt.", locale)}
           </p>
           <Products prefix={prefix} locale={locale} />
         </Section>
@@ -1002,73 +850,26 @@ function Inner({ path, locale }: { path: string; locale: Locale }) {
       </>
     );
   if (path.startsWith("/products/")) {
-    const product = path.includes("edible")
-      ? [
-          "GODCUSBO iodized edible salt",
-          "Edible salt must be iodized in accordance with Ethiopian Standard CES 70:2017. Iodine content must meet the specified limits at production, and packaging must clearly display the required labeling information.",
-          [
-            "500 g retail jar",
-            "50 kg bag",
-            "Edible salt must be iodized in accordance with Ethiopian Standard CES 70:2017.",
-            "Iodine content must meet the specified limits: 20–40 mg/kg for iodized common salt at production, and 30–40 mg/kg for table salt at production.",
-            "Packaging must clearly display the production date, expiry date, batch number, iodine content, and other required labeling information.",
-            "Current batch produced June 2025, expires June 2028",
-          ],
-        ]
+    const productName = path.includes("edible")
+      ? confirmedFacts.products[0]
       : path.includes("industrial")
-        ? [
-            "Industrial salt",
-            "Salt for manufacturers and processing industries. Specifications, grades, packaging and delivery are available on request.",
-            [
-              "Manufacturing and processing",
-              "Bulk quantities on request",
-              "Specifications available on request",
-            ],
-          ]
-        : [
-            "Livestock salt",
-            "Salt for herders, farms and feed suppliers, packed in practical quantities.",
-            [
-              "Practical quantities",
-              "Packaging available on request",
-              "Guidance available on request",
-            ],
-          ];
+        ? confirmedFacts.products[1]
+        : confirmedFacts.products[2];
     return (
       <>
-        <Section locale={locale} eyebrow="Product information" title={product[0] as string}>
-          <div className="grid items-start gap-12 lg:grid-cols-[1fr_0.8fr]">
-            <div>
-              <p className="text-xl leading-9 text-neutral-700 dark:text-neutral-300">
-                {tr(product[1] as string, locale)}
-              </p>
-              <Link
-                href={`${prefix}/quote`}
-                className="mt-8 inline-flex rounded-md bg-green-800 px-6 py-3 font-bold text-white"
-              >
-                {tr("Request a quote", locale)}
-              </Link>
-            </div>
-            <ul className="divide-y divide-neutral-200 border-y border-neutral-200 dark:divide-neutral-800 dark:border-neutral-800">
-              {(product[2] as string[]).map((item, index) => (
-                <li className="flex gap-3 py-4" key={`${item}-${index}`}>
-                  <Check
-                    className="mt-1 shrink-0 text-green-800 dark:text-green-300"
-                    size={18}
-                  />
-                  {tr(item, locale)}
-                </li>
-              ))}
-            </ul>
-          </div>
+        <Section locale={locale} eyebrow="Product information" title={productName}>
+          {/* PENDING:product-technical-specifications */}
+          {/* PENDING:quality-certification */}
+          <p className="max-w-3xl text-xl leading-9 text-neutral-700 dark:text-neutral-300">
+            {tr("Technical specifications, packaging sizes and approved product photographs are pending client confirmation.", locale)}
+          </p>
+          <Link href={`${prefix}/quote`} className="mt-8 inline-flex rounded-md bg-green-800 px-6 py-3 font-bold text-white">
+            {tr("Request a quote", locale)}
+          </Link>
         </Section>
         <Section locale={locale} title="Product photographs">
-          <ImageSlider
-            images={godcusboProductImages}
-            alt={tr("GODCUSBO salt product", locale)}
-            compact
-            locale={locale}
-          />
+          {/* PENDING:product-photographs */}
+          <p className="text-xl leading-9 text-neutral-600 dark:text-neutral-300">{tr("Approved product photographs are pending client confirmation.", locale)}</p>
         </Section>
         <Section locale={locale} title="Tell us what you need">
           <ContactForm quote locale={locale} />
@@ -1118,15 +919,6 @@ function Inner({ path, locale }: { path: string; locale: Locale }) {
                 {email}
               </a>
               <a
-                href={facebook}
-                target="_blank"
-                rel="noreferrer"
-                className="flex items-center gap-3 font-semibold"
-              >
-                <Facebook className="text-green-800" size={18} />
-                Afdher Salt Production
-              </a>
-              <a
                 href={whatsapp}
                 target="_blank"
                 rel="noreferrer"
@@ -1136,14 +928,16 @@ function Inner({ path, locale }: { path: string; locale: Locale }) {
                 {tr("WhatsApp", locale)}
               </a>
             </div>
+            {/* PENDING:office-addresses */}
             <p className="mt-6 leading-8 text-neutral-700 dark:text-neutral-300">
-              Godusbo town, Hargele District, Afdher Zone, Somali Region,
-              Ethiopia
+              {tr("Office addresses are pending official confirmation.", locale)}
             </p>
           </div>
         </div>
       </Section>
     );
+  if (path === "/leadership" || path === "/governance")
+    return <CommitteeStructure locale={locale} />;
   const data = pageData[path];
   if (!data)
     return (
@@ -1179,13 +973,12 @@ function Inner({ path, locale }: { path: string; locale: Locale }) {
           ))}
         </div>
       </Section>
-      {["/about", "/production", "/community", "/centers", "/invest"].includes(path) && (
+      {path === "/about" && <HistoryBlock locale={locale} />}
+      {["/about", "/production"].includes(path) && (
         <Section locale={locale} title="GODCUSBO at work">
           <ImageSlider
             images={
-              path === "/about" || path === "/community"
-                ? godcusboAboutImages
-                : godcusboWorksImages
+              path === "/about" ? godcusboAboutImages : godcusboWorksImages
             }
             alt={tr("GODCUSBO work", locale)}
             compact
@@ -1193,16 +986,8 @@ function Inner({ path, locale }: { path: string; locale: Locale }) {
           />
         </Section>
       )}
-      {path === "/invest" && (
-        <Section locale={locale} dark title="Let's build the future together">
-          <p className="max-w-2xl text-xl leading-9 text-green-50">
-            {tr("Contact us to explore investment and partnership opportunities. Terms are discussed directly with our management and shaped around each partner's goals.", locale)}
-          </p>
-          <div className="mt-7">
-            <InquiryActions locale={locale} />
-          </div>
-        </Section>
-      )}
+      {path === "/invest" && <WaterProject locale={locale} />}
+      {path === "/community" && <CommunityDevelopment locale={locale} />}
       {path === "/partnerships" && (
         <Section locale={locale} title="Start a conversation">
           <InquiryActions locale={locale} />

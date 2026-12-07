@@ -33,5 +33,5 @@ export default function StatCounter({ value, label }: { value: number; label: st
     return () => observer.disconnect();
   }, [prefersReducedMotion, value]);
 
-  return <div><div aria-label={value.toLocaleString()} aria-live="off" className="text-3xl md:text-4xl font-extrabold text-green-950 tabular-nums min-w-[5ch]"><span ref={ref} aria-hidden="true">0</span></div><p className="text-sm text-green-900/70 mt-2">{label}</p></div>;
+  return <div><div aria-label={value.toLocaleString()} aria-live="off" className="text-3xl md:text-4xl font-extrabold text-green-950 tabular-nums min-w-[5ch]"><span ref={ref} aria-hidden="true">{value.toLocaleString()}</span></div><p className="text-sm text-green-900/70 mt-2">{label}</p></div>;
 }
