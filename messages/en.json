@@ -1,5 +1,6 @@
 {
   "nav": {"about": "About", "products": "Products", "production": "Production", "markets": "Markets and Export", "invest": "Invest", "gallery": "Gallery", "contact": "Contact"},
   "actions": {"quote": "Request a quote", "contact": "Contact the team", "call": "Call us", "whatsapp": "Chat on WhatsApp"},
+  "confirmed": {"members": "Members", "maleMembers": "Male members", "femaleMembers": "Female members", "foundingMembers": "Founding members", "employmentOpportunities": "Employment opportunities", "permanentEmployees": "Permanent employees", "nonPermanentEmployees": "Non-permanent employees", "initialCapital": "Initial capital", "established": "Established", "restructured": "Officially restructured", "communityDevelopment": "Community development", "plannedWaterProject": "Planned water development project"},
   "language": "English"
 }

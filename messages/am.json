@@ -1,5 +1,6 @@
 {
   "nav": {"about": "ስለ እኛ", "products": "ምርቶች", "production": "አመራረት", "markets": "ገበያና ኤክስፖርት", "invest": "ኢንቨስት ያድርጉ", "gallery": "ፎቶዎች", "contact": "ያግኙን"},
   "actions": {"quote": "ዋጋ ይጠይቁን", "contact": "ያግኙን", "call": "ይደውሉልን", "whatsapp": "በዋትስአፕ ያውሩን"},
+  "confirmed": {"members": "አባላት", "maleMembers": "ወንድ አባላት", "femaleMembers": "ሴት አባላት", "foundingMembers": "መስራች አባላት", "employmentOpportunities": "የሥራ ዕድሎች", "permanentEmployees": "ቋሚ ሰራተኞች", "nonPermanentEmployees": "ቋሚ ያልሆኑ ሰራተኞች", "initialCapital": "የመጀመሪያ ካፒታል", "established": "የተመሰረተበት", "restructured": "በይፋ እንደገና የተዋቀረበት", "communityDevelopment": "የማህበረሰብ ልማት", "plannedWaterProject": "የታቀደ የውሃ ልማት ፕሮጀክት"},
   "language": "አማርኛ"
 }
