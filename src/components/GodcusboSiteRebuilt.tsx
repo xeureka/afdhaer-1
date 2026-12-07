@@ -12,9 +12,11 @@ import {
   Mail,
   MapPin,
   MessageCircle,
+  Music2,
   Phone,
   School,
   Zap,
+  X,
 } from "lucide-react";
 import StatCounter from "@/components/StatCounter";
 import ImageSlider from "@/components/ImageSlider";
@@ -32,7 +34,7 @@ import {
   rootProductionImages,
   rootProductionImages as godcusboWorksImages,
 } from "@/lib/root-media";
-import { useEffect, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { translate, type Locale } from "@/lib/i18n";
 import { confirmedFacts } from "@/data/confirmed-facts";
 import { contactConfig } from "@/data/contact-config";
@@ -42,6 +44,7 @@ const phoneHref = `tel:${phone.replace(/^0/, "+251")}`;
 const secondPhone = contactConfig.secondaryPhone;
 const whatsapp = contactConfig.whatsapp;
 const email = contactConfig.email;
+const tiktok = contactConfig.tiktok;
 const nav = [
   ["About", "/about"],
   ["Products", "/products"],
@@ -141,6 +144,9 @@ function SocialLinks({ locale = "en" }: { locale?: Locale }) {
       <a href={`mailto:${email}`} aria-label={tr("Email", locale)}>
         <Mail size={19} />
       </a>
+      <a href={tiktok} target="_blank" rel="noreferrer" aria-label={tr("TikTok", locale)}>
+        <Music2 size={19} />
+      </a>
     </div>
   );
 }
@@ -194,6 +200,15 @@ function Header({ locale, currentPath }: { locale: Locale; currentPath: string }
             className="button-polish rounded-md border border-green-200 p-2.5 text-green-800 dark:border-green-800 dark:text-green-300"
           >
             <MessageCircle size={18} />
+          </a>
+          <a
+            href={tiktok}
+            target="_blank"
+            rel="noreferrer"
+            aria-label={tr("TikTok", locale)}
+            className="button-polish rounded-md border border-green-200 p-2.5 text-green-800 dark:border-green-800 dark:text-green-300"
+          >
+            <Music2 size={18} />
           </a>
           <div
             className="inline-flex items-center rounded-md border border-neutral-200 p-0.5 text-xs font-bold dark:border-neutral-700"
@@ -748,57 +763,75 @@ const pageData: Record<
   },
 };
 
-function ContactForm({ quote = false, locale = "en" }: { quote?: boolean; locale?: Locale }) {
-  const field =
-    "mt-2 w-full rounded-md border border-neutral-300 bg-white px-4 py-3 outline-none focus:border-green-800 focus:ring-2 focus:ring-green-800/20 dark:border-neutral-700 dark:bg-neutral-900";
+function ContactModal({ locale = "en", triggerLabel = "Contact us" }: { locale?: Locale; triggerLabel?: string }) {
+  const [open, setOpen] = useState(false);
+  const titleId = useId();
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const closeButton = useRef<HTMLButtonElement>(null);
+  const triggerButton = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    closeButton.current?.focus();
+    const trigger = triggerButton.current;
+    const previousOverflow = document.body.style.overflow;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setOpen(false);
+        return;
+      }
+      if (event.key !== "Tab" || !dialogRef.current) return;
+      const focusable = dialogRef.current.querySelectorAll<HTMLElement>(
+        'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled])',
+      );
+      if (!focusable.length) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+    document.body.style.overflow = "hidden";
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.removeEventListener("keydown", onKeyDown);
+      trigger?.focus();
+    };
+  }, [open]);
+
   return (
-    <form
-      onSubmit={(event) => event.preventDefault()}
-      className="border-t-2 border-green-800 pt-6 dark:border-green-400"
-    >
-      <div className="grid gap-5 md:grid-cols-2">
-        <label>
-          {tr(quote ? "Product" : "I am interested in", locale)}
-          <select className={field}>
-            <option>{tr(quote ? "Edible salt" : "Buying salt", locale)}</option>
-            <option>{tr("Industrial salt", locale)}</option>
-            <option>{tr("Livestock salt", locale)}</option>
-            <option>{tr("Distribution or import", locale)}</option>
-            <option>{tr("Investment", locale)}</option>
-            <option>{tr("Partnership", locale)}</option>
-          </select>
-        </label>
-        <label>
-          {tr("Full name", locale)}
-          <input className={field} required />
-        </label>
-        <label>
-          {tr("Company or organization", locale)}
-          <input className={field} />
-        </label>
-        <label>
-          {tr("Country", locale)}
-          <input className={field} required />
-        </label>
-        <label>
-          {tr("Email", locale)}
-          <input className={field} type="email" required />
-        </label>
-        <label>
-          {tr("Phone or WhatsApp", locale)}
-          <input className={field} />
-        </label>
-      </div>
-      <label className="mt-5 block">
-        {quote
-          ? tr("Quantity, packaging and delivery details", locale)
-          : tr("Tell us about your inquiry", locale)}
-        <textarea className={`${field} min-h-36`} required />
-      </label>
-      <div className="mt-6">
-        <InquiryActions locale={locale} />
-      </div>
-    </form>
+    <>
+      <button ref={triggerButton} type="button" onClick={() => setOpen(true)} className="button-polish rounded-md bg-green-800 px-5 py-3 font-bold text-white hover:bg-green-900">
+        {tr(triggerLabel, locale)}
+      </button>
+      {open && (
+        <div className="fixed inset-0 z-[60] flex items-center justify-center bg-neutral-950/70 px-5 py-8" role="presentation" onMouseDown={(event) => event.target === event.currentTarget && setOpen(false)}>
+          <div ref={dialogRef} className="max-h-full w-full max-w-lg overflow-y-auto border border-neutral-200 bg-white p-6 text-neutral-950 dark:border-neutral-700 dark:bg-neutral-950 dark:text-white" role="dialog" aria-modal="true" aria-labelledby={titleId}>
+            <div className="flex items-start justify-between gap-5 border-b border-neutral-200 pb-5 dark:border-neutral-800">
+              <div>
+                <p className="text-xs font-bold uppercase tracking-[0.2em] text-green-700 dark:text-green-300">{tr("Contact", locale)}</p>
+                <h2 id={titleId} className="mt-2 text-2xl font-bold">{tr("Contact us", locale)}</h2>
+              </div>
+              <button ref={closeButton} type="button" onClick={() => setOpen(false)} className="button-polish rounded-md border border-neutral-200 p-2 text-green-800 dark:border-neutral-700 dark:text-green-300" aria-label={tr("Close contact dialog", locale)}>
+                <X size={18} />
+              </button>
+            </div>
+            <div className="mt-6 grid gap-4">
+              <a className="flex items-center gap-3 font-semibold" href={phoneHref}><Phone className="text-green-800 dark:text-green-300" size={18} />{phone}</a>
+              <a className="flex items-center gap-3 font-semibold" href={`tel:${secondPhone.replaceAll(" ", "")}`}><Phone className="text-green-800 dark:text-green-300" size={18} />{secondPhone}</a>
+              <a className="flex items-center gap-3 font-semibold" href={`mailto:${email}`}><Mail className="text-green-800 dark:text-green-300" size={18} />{email}</a>
+              <a className="flex items-center gap-3 font-semibold" href={whatsapp} target="_blank" rel="noreferrer"><MessageCircle className="text-green-800 dark:text-green-300" size={18} />{tr("WhatsApp", locale)}</a>
+              <a className="flex items-center gap-3 font-semibold" href={tiktok} target="_blank" rel="noreferrer"><Music2 className="text-green-800 dark:text-green-300" size={18} />{tr("TikTok", locale)}</a>
+            </div>
+          </div>
+        </div>
+      )}
+    </>
   );
 }
 
@@ -845,7 +878,8 @@ function Inner({ path, locale }: { path: string; locale: Locale }) {
           <Products prefix={prefix} locale={locale} />
         </Section>
         <Section locale={locale} title="Product inquiry">
-          <ContactForm quote locale={locale} />
+          <p className="max-w-2xl text-xl leading-9 text-neutral-700 dark:text-neutral-300">{tr("Contact us directly about product availability and your requirements.", locale)}</p>
+          <div className="mt-6"><ContactModal locale={locale} /></div>
         </Section>
       </>
     );
@@ -872,7 +906,7 @@ function Inner({ path, locale }: { path: string; locale: Locale }) {
           <p className="text-xl leading-9 text-neutral-600 dark:text-neutral-300">{tr("Approved product photographs are pending client confirmation.", locale)}</p>
         </Section>
         <Section locale={locale} title="Tell us what you need">
-          <ContactForm quote locale={locale} />
+          <ContactModal locale={locale} />
         </Section>
       </>
     );
@@ -888,9 +922,12 @@ function Inner({ path, locale }: { path: string; locale: Locale }) {
     );
   if (path === "/quote" || path === "/contact")
     return (
-      <Section locale={locale} title={path === "/quote" ? "Request a quote" : "Contact us"}>
+      <Section locale={locale} title="Contact us">
         <div className="grid gap-12 lg:grid-cols-[1fr_0.7fr]">
-          <ContactForm quote={path === "/quote"} locale={locale} />
+          <div className="border-t-2 border-green-800 pt-6 dark:border-green-400">
+            <p className="max-w-xl text-xl leading-9 text-neutral-700 dark:text-neutral-300">{tr("Contact us directly by phone, WhatsApp, email or TikTok.", locale)}</p>
+            <div className="mt-6"><ContactModal locale={locale} /></div>
+          </div>
           <div className="border-t-2 border-green-800 pt-6 dark:border-green-400">
             <h3 className="text-2xl font-bold">GODCUSBO</h3>
             <p className="mt-5 leading-8 text-neutral-700 dark:text-neutral-300">
