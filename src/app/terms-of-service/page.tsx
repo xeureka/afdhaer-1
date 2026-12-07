@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 export default function TermsOfServicePage() {
+  // PENDING:terms-and-conditions
   return (
     <main className="min-h-screen bg-[#020617] text-white px-6 py-24">
       <div className="max-w-3xl mx-auto">

@@ -14,9 +14,9 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const localePrefix = slug[0] === "am" || slug[0] === "so" ? slug[0] : undefined;
   const route = localePrefix ? slug.slice(1) : slug;
   const current = route.length ? `/${route.join("/")}` : "/";
-  const titles: Record<string, string> = { "/": "GODCUSBO | High Quality Salt from Godusbo, Ethiopia", "/about": "About GODCUSBO | Our Story, Mission and Vision", "/products": "Salt Products | Edible, Industrial and Livestock", "/production": "Production, Capacity and Infrastructure | GODCUSBO", "/markets": "Market Opportunities | Ethiopia, Africa and International", "/export": "Export and Distribution | GODCUSBO", "/invest": "Invest with GODCUSBO", "/partnerships": "Business Partnerships | GODCUSBO", "/leadership": "Our Leadership Team | GODCUSBO", "/governance": "Governance and Transparency | GODCUSBO", "/community": "Community Impact | GODCUSBO", "/gallery": "Photos and Videos | GODCUSBO", "/quote": "Request a Quote | GODCUSBO", "/contact": "Contact GODCUSBO" };
-  const title = titles[current] ?? "GODCUSBO | Salt from Godusbo, Ethiopia";
-  const description = "Member-owned salt producer in Godusbo, Somali Region, Ethiopia. Iodized edible, industrial and livestock salt.";
+  const titles: Record<string, string> = { "/": "GODCUSBO | Salt production in God-Cusbo, Ethiopia", "/about": "About GODCUSBO", "/products": "Salt products | GODCUSBO", "/production": "Production and infrastructure | GODCUSBO", "/markets": "Market opportunities | GODCUSBO", "/export": "Export and distribution inquiries | GODCUSBO", "/invest": "Investment opportunities | GODCUSBO", "/partnerships": "Partnership inquiries | GODCUSBO", "/leadership": "Management and committees | GODCUSBO", "/governance": "Governance and committees | GODCUSBO", "/community": "Community development | GODCUSBO", "/gallery": "Gallery | GODCUSBO", "/quote": "Request a quote | GODCUSBO", "/contact": "Contact GODCUSBO" };
+  const title = titles[current] ?? "GODCUSBO | Salt production in God-Cusbo";
+  const description = "Confirmed information about GODCUSBO's cooperative membership, employment and salt production centre.";
   const locale: Locale = localePrefix === "am" || localePrefix === "so" ? localePrefix : "en";
   const localized = localizedMetadata(locale, current);
   const finalTitle = localized?.title ?? (localePrefix ? `GODCUSBO | ${title.replace("GODCUSBO | ", "")}` : title);

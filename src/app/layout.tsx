@@ -18,8 +18,8 @@ const notoSansEthiopic = Noto_Sans_Ethiopic({
 });
 
 export const metadata: Metadata = {
-  title: "GODCUSBO | High Quality Salt from Godusbo, Ethiopia",
-  description: "Member-owned salt producer in Godusbo, Somali Region. Iodized edible, industrial and livestock salt.",
+  title: "GODCUSBO | Salt production in God-Cusbo, Ethiopia",
+  description: "Confirmed information about GODCUSBO's cooperative membership, employment and salt production centre.",
   icons: {
     icon: "/godcusbo/logo.png",
     shortcut: "/godcusbo/logo.png",
