@@ -2,7 +2,7 @@
 // PENDING:contact-details
 export const contactConfig = {
   primaryPhone: "0915332081",
-  secondaryPhone: "+251 93 500 0008",
+  secondaryPhone: "+251 93 073 2800",
   whatsapp: "https://wa.me/251915332081",
   email: "afdherswalaalaha@gmail.com",
   facebook: null,
